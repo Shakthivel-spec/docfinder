@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'app.dart';
+import 'core/app_preferences_store.dart';
+import 'core/providers.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Loaded before the first frame so the very first routing decision (intro vs. login) is synchronous.
+  final prefs = await SharedPreferences.getInstance();
+  runApp(
+    ProviderScope(
+      overrides: [
+        preferencesProvider.overrideWithValue(SharedAppPreferences(prefs)),
+      ],
+      child: const DoctorApp(),
+    ),
+  );
+}

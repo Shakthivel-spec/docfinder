@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('title', 'Too many attempts')
+@section('code', '429')
+@section('icon', 'clock')
+@section('heading', 'Too many attempts')
+@section('message', 'You have made too many requests in a short time. Please wait a minute and try again.')

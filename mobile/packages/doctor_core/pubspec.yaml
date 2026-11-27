@@ -1,0 +1,17 @@
+name: doctor_core
+description: >-
+  Platform-agnostic domain models, API client, repositories and session/routing rules for the
+  DocFinder mobile app. Pure Dart: no Flutter dependency, so it can be analysed and tested with
+  `dart test` and run against a live backend.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  dio: ^5.7.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

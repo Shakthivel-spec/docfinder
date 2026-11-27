@@ -1,0 +1,72 @@
+name: doctor_app
+description: DocFinder mobile client (patients and doctors) for the Laravel backend.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  doctor_core:
+    path: ../packages/doctor_core
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+  flutter_secure_storage: ^9.2.4
+  # Non-secret local flags (onboarding finished). Credentials stay in flutter_secure_storage.
+  shared_preferences: ^2.3.4
+  # Doctor photos: disk-cached, with a placeholder while loading.
+  cached_network_image: ^3.4.1
+  permission_handler: ^11.3.1
+  # Keeps the screen on during a consultation (a dimmed or locked phone mid-call is a failed consultation).
+  wakelock_plus: ^1.2.8
+  # Video calls (Agora). Needs AGORA credentials on the SERVER; the app only receives short-lived tokens.
+  agora_rtc_engine: ^6.5.0
+  # Push notifications are optional and off unless built with --dart-define=PUSH_ENABLED=true
+  # and a Firebase project is configured (see README).
+  firebase_core: ^3.8.1
+  firebase_messaging: ^15.1.6
+  share_plus: ^12.0.2
+  path_provider: ^2.1.6
+  image_picker: ^1.2.4
+  # In-app PhonePe checkout (Standard Checkout SDK). The merchant id and a per-order token come from OUR server; the
+  # client secret never reaches the device.
+  phonepe_payment_sdk:
+    path: ../third_party/phonepe_payment_sdk
+  # Shows push notifications while the app is open (FCM only displays them itself when the app is in the background).
+  flutter_local_notifications: ^18.0.1
+  flutter_web_auth_2: ^5.1.0
+  crypto: ^3.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Poppins, the same typeface as the website (SIL OFL: assets/fonts/POPPINS-OFL.txt).
+  fonts:
+    # Outfit (variable font, SIL OFL: assets/fonts/OUTFIT-OFL.txt) for headings; Poppins for everything else.
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit-Variable.ttf
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+
+  assets:
+    # Hero carousel on Home: licensed Pexels photos of Indian doctors and a consultation (credits: web/public/images/hero/CREDITS.md)
+    - assets/images/hero_doctor_female.webp
+    - assets/images/hero_doctor_male.webp
+    - assets/images/hero_consultation.webp

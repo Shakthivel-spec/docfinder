@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('title', 'Back soon')
+@section('code', '503')
+@section('icon', 'refresh')
+@section('heading', 'Back soon')
+@section('message', 'The service is briefly unavailable while we make an update. Please try again in a few minutes.')

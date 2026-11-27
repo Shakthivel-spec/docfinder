@@ -1,0 +1,4 @@
+tags:
+  # Tests that talk to a RUNNING backend. They skip themselves unless LIVE_BASE_URL is set:
+  #   LIVE_BASE_URL=http://127.0.0.1:8099 LIVE_PASSWORD=... dart test -t live
+  live:

@@ -1,0 +1,32 @@
+# Web (Laravel) ignores live in web/.gitignore; the Flutter app has mobile/app/.gitignore.
+.DS_Store
+Thumbs.db
+*.log
+/.idea
+/.vscode
+
+# Flutter / Dart
+/mobile/**/.dart_tool/
+/mobile/**/build/
+/mobile/packages/**/pubspec.lock
+# Never commit signing material
+key.properties
+*.jks
+*.keystore
+
+# Built APKs
+dist/
+
+# Android Studio / IDE project files
+/mobile/.idea/
+/mobile/**/*.iml
+
+# Firebase credentials: never commit
+google-services.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
+
+# Local hand-over notes and dev DB export: contain passwords / real data, never commit
+/login-details.txt
+/doctorapp.sql
+/CREDENTIALS_NEEDED.txt

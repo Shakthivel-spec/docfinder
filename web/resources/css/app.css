@@ -1,0 +1,269 @@
+/* Poppins (latin, 400/500/600/700) is self-hosted: no third-party request. Licence: fonts/POPPINS-OFL.txt */
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One system for the public site, the patient pages and the admin console: Poppins, a teal accent on deep-navy ink,
+   white cards with hairline borders and soft shadows over a pale teal page. */
+
+@layer base {
+    html { @apply antialiased; }
+    /* The public site and sign-in pages run on a 15px root so type and spacing feel right at 100% zoom. */
+    html.site { font-size: 15px; }
+    /* The admin console runs a touch smaller (14px root) so tables and forms are not oversized on laptops; text that
+       would fall under 12px is held at 12px. */
+    html.admin { font-size: 14px; }
+    html.admin .text-xs, html.admin .text-caption { font-size: .8572rem; line-height: 1.2rem; }
+    body { @apply bg-paper text-ink font-sans; }
+    /* Public pages: a pale teal wash at the top fading to white. */
+    body.mesh {
+        background-color: #ffffff;
+        background-image: linear-gradient(180deg, #e8f6f4 0, #f5fbfa 640px, #ffffff 1400px);
+    }
+    /* Figures line up in stats, fees, times and tables. */
+    .tnum, .table td, .table th { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+        *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    [x-cloak] { display: none !important; }
+    :focus-visible { @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-paper; }
+}
+
+@layer components {
+    /* Buttons */
+    .btn { @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition duration-150 disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-primary { @apply btn bg-brand-700 text-white shadow-clay-btn hover:bg-brand-800 active:translate-y-px; }
+    .btn-secondary { @apply btn border border-line bg-white text-ink hover:bg-brand-50; }
+    .btn-danger { @apply btn bg-rose-700 text-white hover:bg-rose-800; }
+    .btn-ghost { @apply btn text-brand-700 hover:bg-brand-50; }
+    .btn-lg { @apply min-h-[46px] rounded-lg px-6 text-[0.95rem]; }
+    .btn-outline { @apply btn border border-brand-700 bg-white text-brand-700 hover:bg-brand-50; }
+    .btn-sm { @apply min-h-[32px] rounded-lg px-3 text-xs; }
+
+    /* Forms */
+    .label { @apply mb-1 block text-sm font-medium text-ink; }
+    .input { @apply block min-h-[44px] w-full rounded-lg border border-line bg-white px-3 text-sm transition-colors placeholder:text-slate-400 hover:border-brand-300 focus:border-brand-700 focus:ring-0; }
+    textarea.input { @apply py-2; }
+    .input:focus-visible { @apply border-brand-700 ring-2 ring-brand-200 ring-offset-0; }
+    .input-error { @apply border-rose-500; }
+    .field-error { @apply mt-1 text-sm text-rose-700; }
+    .help { @apply mt-1 text-xs text-ink-muted; }
+
+    /* Surfaces */
+    .card { @apply rounded-xl border border-line bg-white; }
+    .card-pad { @apply card p-5; }
+    /* The standard raised white card. */
+    .card-float { @apply rounded-2xl border border-line bg-white shadow-card; }
+    /* Translucent surface for chips floating over a photo. */
+    .glass { @apply border border-white/70 bg-white/60 shadow-glass backdrop-blur-xl; }
+    .glass-strong { @apply border border-white/80 bg-white/90 shadow-glass backdrop-blur-xl; }
+    .page-title { @apply text-page font-semibold; }
+    .section-title { @apply text-section font-semibold; }
+    .stat-value { @apply text-2xl font-semibold; font-variant-numeric: tabular-nums; }
+    .eyebrow { @apply text-caption font-medium text-ink-muted; }
+
+    /* Tables */
+    .table-wrap { @apply card overflow-x-auto; }
+    .table { @apply min-w-full divide-y divide-line text-sm; }
+    .table th { @apply border-b border-line bg-sand px-4 py-2.5 text-left text-xs font-semibold text-ink-soft; }
+    .table td { @apply whitespace-nowrap px-4 py-2.5 text-ink-soft; }
+    .table tbody tr { @apply transition-colors hover:bg-paper; }
+
+    /* Below md every table becomes a list of labelled rows. tables.js adds data-label (column heading) to cells;
+       the first cell is the row title and an unlabelled cell is a row action, pushed to the end. */
+    @media (max-width: 767px) {
+        .table thead { @apply sr-only; }
+        .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+        .table tr { @apply border-b border-line px-4 py-3 last:border-0; }
+        .table td { @apply flex items-start justify-between gap-4 whitespace-normal px-0 py-1.5 text-right; }
+        .table td::before { content: attr(data-label); @apply shrink-0 text-left text-caption font-semibold text-ink-muted; }
+        .table td:not([data-label])::before { content: none; }
+        .table td[data-primary] { @apply justify-start pb-2 text-left font-medium; }
+        .table td:not([data-label]):not([data-primary]) { @apply justify-end pt-2; }
+    }
+
+    /* Badges: colour comes from the enum's badge() so meaning is consistent everywhere */
+    .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset; }
+
+    /* Slots */
+    .slot { @apply min-h-[44px] rounded-lg border px-3 text-sm font-medium transition; }
+    .slot-available { @apply slot border-line bg-white text-brand-800 hover:border-brand-400 hover:bg-brand-50; }
+    .slot-selected { @apply slot border-brand-700 bg-brand-700 text-white shadow-clay-btn; }
+    .slot-booked { @apply slot cursor-not-allowed border-line bg-sand text-slate-400 line-through; }
+    .slot-unavailable { @apply slot cursor-not-allowed border-dashed border-line bg-white text-slate-300; }
+
+    /* Sidebar navigation */
+    .nav-link { @apply flex min-h-[38px] items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-ink-soft transition-colors hover:bg-sand hover:text-ink; }
+    .nav-ico { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-transform duration-150; }
+    .nav-link:hover .nav-ico { @apply scale-110; }
+    .nav-link-active { @apply bg-brand-100 text-brand-800 hover:bg-brand-100 hover:text-brand-800; }
+    .nav-link-active .nav-ico { @apply ring-2 ring-white; }
+    .nav-heading { @apply flex w-full items-center justify-between rounded px-3 pb-1 pt-3.5 text-caption font-semibold text-ink-muted hover:text-ink; }
+
+    /* Sidebar list: fits without a scrollbar; on very short windows it still scrolls, with the bar hidden. */
+    .nav-scroll { scrollbar-width: none; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+
+    /* Feedback */
+    .alert { @apply flex gap-3 rounded-xl border px-4 py-3 text-sm; }
+    .alert-success { @apply alert border-emerald-200 bg-emerald-50 text-emerald-900; }
+    .alert-error { @apply alert border-rose-200 bg-rose-50 text-rose-900; }
+    .alert-info { @apply alert border-sky-200 bg-sky-50 text-sky-900; }
+    .alert-warn { @apply alert border-amber-200 bg-amber-50 text-amber-900; }
+
+    .empty { @apply flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-12 text-center; }
+
+    /* Thin progress bar shown while navigating between pages */
+    #nav-progress { @apply pointer-events-none fixed inset-x-0 top-0 z-[100] h-0.5 origin-left scale-x-0 bg-brand-700 opacity-0; transition: transform .4s ease, opacity .3s ease; }
+    #nav-progress.on { opacity: 1; transform: scaleX(.7); }
+    #nav-progress.done { opacity: 0; transform: scaleX(1); }
+
+    /* Landing page */
+    .display { @apply font-sans font-bold tracking-tight text-navy; }
+    /* Soft blurred colour blobs behind chips and in the footer. */
+    .blob { @apply pointer-events-none absolute animate-drift rounded-full blur-3xl; }
+    /* Page width for every landing block. */
+    .wrap { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-8; }
+    /* A white landing panel: hairline border, soft shadow. */
+    .panel { @apply rounded-2xl border border-line bg-white shadow-card; }
+    .sec-title { @apply text-[1.35rem] font-bold tracking-tight text-navy sm:text-[1.6rem]; }
+    .sec-sub { @apply mt-1 text-sm text-ink-soft; }
+    .section-pad { @apply py-3 sm:py-4; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+
+    /* Scroll reveal: elements start hidden only when JS is on, so the page never depends on it. */
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease-out, transform .7s ease-out; transition-delay: var(--d, 0ms); }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* Hero carousel panes: cross-fade with a small rise (text) or a slow settle (photo). The inactive panes are
+       visibility:hidden, so they cannot be focused or read by screen readers. */
+    .hero-pane { opacity: 0; visibility: hidden; transition: opacity .8s ease, transform .8s ease, visibility 0s linear .8s; }
+    .hero-pane.is-active { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .hero-text { transform: translateY(16px); }
+    .hero-text.is-active { transform: none; }
+    .hero-img img { transform: scale(1.06); transition: transform 7s ease-out; }
+    .hero-img.is-active img { transform: scale(1); }
+    /* Photo edges melt into the background: top and sides on phones, left side on desktop. */
+    .hero-photo-mask { mask-image: linear-gradient(to bottom, transparent, #000 24%), linear-gradient(to right, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
+    @media (min-width: 1024px) { .hero-photo-mask { mask-image: linear-gradient(to right, transparent, #000 30%); } }
+    .hero-fill img { transition: transform 9s ease-out; }
+    .hero-fill.is-active img { transform: scale(1.35); }
+    .animate-ecg-run { stroke-dasharray: 1000; }
+    .hero-dot { @apply h-2 w-2 rounded-full bg-brand-300 transition-all duration-300 hover:bg-brand-400; }
+    .hero-dot.is-on { @apply w-6 bg-brand-700 hover:bg-brand-700; }
+    .hero-title { @apply text-balance text-[1.9rem] font-bold leading-[1.15] tracking-tight text-navy sm:text-[2.2rem] lg:text-[2.5rem]; }
+    /* Headline words rise in one after another (Animated Hero style) each time their slide becomes active; the last words carry a drifting gradient. */
+    .hero-title .w { display: inline-block; opacity: 0; transform: translateY(.55em); filter: blur(8px); }
+    .hero-pane.is-active .hero-title .w { animation: wordIn .75s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 80ms + 120ms); }
+    .hero-hl { background-image: linear-gradient(90deg, #0b7f76, #10a79b 35%, #3b82f6 70%, #0b7f76); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-pane.is-active .hero-title .hero-hl.w { animation: wordIn .75s cubic-bezier(.2,.7,.2,1) forwards, gradientShift 6s ease-in-out 1s infinite; animation-delay: calc(var(--i, 0) * 80ms + 120ms), 0s; }
+    /* Shimmer sweep across the main call-to-action. */
+    .btn-shimmer { position: relative; overflow: hidden; isolation: isolate; }
+    .btn-shimmer::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); transform: translateX(-130%) skewX(-18deg); @apply animate-shimmer; z-index: -1; }
+    /* Flowing background paths: each line draws itself and fades (pathLength=1, so one dash array fits every path). */
+    .hero-path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-dasharray: .35 .65; @apply animate-path-flow; }
+    .eye-blink { transform-box: fill-box; transform-origin: center; @apply animate-blink; }
+
+    /* Horizontal slider (scroll-snap) with hidden scrollbar. */
+    .slider-track { @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4; scrollbar-width: none; }
+    .slider-track::-webkit-scrollbar { display: none; }
+    .slider-track > * { @apply shrink-0 snap-start; }
+}
+
+/* Sidebar rows: comfortable touch targets in the phone drawer, tighter on short desktop windows so it never needs a scrollbar. */
+@media (max-width: 1023px) { .nav-link { min-height: 44px; } }
+@media (min-width: 1024px) and (max-height: 720px) {
+    .nav-link { min-height: 31px; }
+    .nav-heading { padding-top: .5rem; }
+}
+
+/* Sign-in pages (layouts/guest): ONE screen, never a scrollbar, on every device. Spacing and control height follow the
+   window height (vh clamps), optional lines drop out as the window gets shorter, and phones held sideways get a two-column
+   card. layouts/guest also has a last-resort script that scales a still-too-tall card (long error, activation form). */
+body.guest .g-header { padding-block: clamp(.4rem, 1.8vh, 1rem); }
+body.guest .g-footer { padding-bottom: clamp(.25rem, 1.2vh, 1rem); }
+body.guest .g-main { padding-block: clamp(.25rem, 1.2vh, .75rem); }
+body.guest .g-card { padding: clamp(.875rem, 3.4vh, 2rem) clamp(1rem, 5vw, 2rem); }
+body.guest .g-card .display { font-size: clamp(1.35rem, 3.8vh, 1.875rem); line-height: 1.2; }
+body.guest .g-card form.mt-8 { margin-top: clamp(.75rem, 2.6vh, 2rem); }
+body.guest .g-card form.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: clamp(.5rem, 1.8vh, 1.25rem); }
+body.guest .input { min-height: clamp(38px, 5.4vh, 44px); }
+body.guest .btn-lg { min-height: clamp(40px, 5.8vh, 46px); }
+body.guest .label { margin-bottom: 2px; }
+
+body.guest .lg-icon { margin-bottom: clamp(.25rem, 1vh, .75rem); }
+body.guest .lg-title { font-size: clamp(1.35rem, 3.8vh, 1.75rem); }
+body.guest .lg-lead { margin-top: .2rem; font-size: clamp(.85rem, 1.9vh, .95rem); line-height: 1.3; }
+body.guest .lg-sub { margin-top: .25rem; }
+body.guest .lg-form { display: grid; gap: clamp(.4rem, 1.5vh, .875rem); margin-top: clamp(.6rem, 2.2vh, 1.25rem); }
+body.guest .lg-or { margin-top: clamp(.5rem, 1.6vh, 1rem); }
+body.guest .lg-social { gap: .5rem; margin-top: clamp(.4rem, 1.3vh, .75rem); }
+body.guest .lg-social .btn-lg { min-height: clamp(38px, 5.2vh, 46px); padding-inline: .5rem; }
+body.guest .lg-portals { margin-top: clamp(.4rem, 1.5vh, 1rem); }
+body.guest .lg-trust { margin-top: clamp(.5rem, 1.6vh, 1rem); padding-top: clamp(.5rem, 1.6vh, 1rem); }
+@media (max-height: 800px) { body.guest .lg-icon { display: none; } }
+@media (max-height: 760px) { body.guest .lg-sub { display: none; } }
+@media (max-height: 700px) { body.guest .lg-trust { display: none; } }
+@media (max-height: 640px) { body.guest .lg-or, body.guest .g-footer { display: none; } }
+/* Phone held sideways (short and wide): the form moves beside the heading and the social buttons. */
+@media (max-height: 520px) and (min-width: 600px) {
+    body.guest .g-fit { max-width: 44rem; }
+    body.guest .g-footer, body.guest .lg-sub, body.guest .lg-trust, body.guest .lg-or, body.guest .lg-icon { display: none; }
+    body.guest .g-card { padding: .75rem 1.25rem; }
+    body.guest .lg-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: 1.5rem; align-items: start; }
+    body.guest .lg-head { grid-column: 1; grid-row: 1; }
+    body.guest .lg-main { grid-column: 2; grid-row: 1 / span 2; }
+    body.guest .lg-alt { grid-column: 1; grid-row: 2; }
+    body.guest .lg-form { margin-top: 0; }
+}
+
+/* Collapsed sidebar rail (desktop). html[data-rail] is set before first paint by an inline script. */
+.rail-only { display: none; }
+@media (min-width: 1024px) {
+    html[data-rail="1"] .rail-only { display: block; }
+    #sidebar { transition: width .2s ease; }
+    html[data-rail="1"] #sidebar { width: 72px; }
+    html[data-rail="1"] .rail-hide { display: none !important; }
+    html[data-rail="1"] .rail-center { justify-content: center; padding-inline: 0; }
+}
+
+@layer components {
+    /* Small neutral glyph holder. */
+    .icon-tile { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sand text-ink-soft; }
+}
+
+/* Admin console density. Scoped to html.admin so the public site keeps its own scale. Titles, labels, controls, cards
+   and table rows are a step smaller than the defaults above; nothing goes under 12px (0.857rem at the 14px root). */
+html.admin .page-title { font-size: 1.3rem; line-height: 1.7rem; }
+html.admin .section-title { font-size: .95rem; line-height: 1.35rem; }
+html.admin .stat-value { font-size: 1.4rem; line-height: 1.8rem; }
+html.admin .text-base { font-size: .95rem; line-height: 1.4rem; }
+html.admin .text-lg { font-size: 1.05rem; line-height: 1.5rem; }
+html.admin .text-xl { font-size: 1.15rem; line-height: 1.6rem; }
+html.admin .label { font-size: .857rem; margin-bottom: .25rem; }
+html.admin .input { min-height: 38px; font-size: .857rem; }
+html.admin .btn { min-height: 38px; font-size: .857rem; }
+html.admin .btn-lg { min-height: 42px; }
+html.admin .btn-sm { min-height: 28px; font-size: .857rem; }
+html.admin .card-pad { padding: 1rem; }
+html.admin .table th { padding: .5rem .75rem; }
+html.admin .table td { padding: .5rem .75rem; font-size: .857rem; }
+@media (max-width: 767px) { html.admin .btn, html.admin .input { min-height: 42px; } }
+
+/* Filter panel: small, fixed-width fields and compact auto-width buttons (admin console only). */
+html.admin .filter-bar .input { min-height: 34px; padding-top: 0; padding-bottom: 0; }
+html.admin .filter-bar .btn { min-height: 34px; padding-inline: 1rem; }
+html.admin .filter-bar .label { margin-bottom: .125rem; }
+html.admin .filter-fields > * { width: 11.5rem; max-width: 100%; }
+html.admin .filter-fields > .lg\:col-span-2 { width: 17rem; }
+@media (max-width: 639px) { html.admin .filter-fields, html.admin .filter-fields > *, html.admin .filter-fields > .lg\:col-span-2 { width: 100%; } html.admin .filter-bar .btn { min-height: 40px; } }
+
+/* Used by the hero headline (raw CSS, so Tailwind keeps it). */
+@keyframes wordIn { 0% { opacity: 0; transform: translateY(.55em); filter: blur(8px); } 100% { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
