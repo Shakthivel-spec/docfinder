@@ -28,7 +28,7 @@ class ConsultationReportPdf
             'patientProfile' => $note->patient->customerProfile,
             'generatedAt' => now()->setTimezone($this->settings->timezone()),
             'timezone' => $this->settings->timezone(),
-            'appName' => config('app.name', 'DocFinder'),
+            'appName' => config('app.name', 'Doctor Around'),
         ])->render();
 
         $options = new Options;

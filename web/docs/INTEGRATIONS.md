@@ -33,7 +33,7 @@ limits change: re-check the linked page before you budget or launch.
   A two-party video call is therefore two users: roughly **1,250 minutes of 2-party HD call per month** fit in the free
   10,000 Standard minutes (10,000 / 4 coefficient / 2 users). Audio-only calls stretch that 4x.
 * **Recording**: Cloud Recording is billed separately (Audio $1.49, HD $5.99, Full HD $13.49 per 1,000 min) and the
-  free-allowance wording conflicts between two Agora pages, so **UNVERIFIED**. DocFinder does **not** record calls.
+  free-allowance wording conflicts between two Agora pages, so **UNVERIFIED**. Doctor Around does **not** record calls.
 * **Tokens**: Agora says production apps should use token authentication; with the App Certificate enabled every join
   needs a token, which Laravel issues per participant inside the join window (default TTL up to the appointment end plus
   a 30-minute overrun grace). Maximum token lifetime on Agora's side: **UNVERIFIED**.
@@ -119,7 +119,7 @@ Setup (done locally; repeat on production): `google-services.json` goes into
 `mobile/app/android/app/`, create a service account, put its JSON **outside the web root** and set
 `FCM_ENABLED=true`, `FCM_PROJECT_ID`, `FCM_CREDENTIALS`. Build the app with `--dart-define=PUSH_ENABLED=true`.
 
-The web-push (VAPID) key you supplied is for browser notifications; DocFinder has no web push, so it is not used.
+The web-push (VAPID) key you supplied is for browser notifications; Doctor Around has no web push, so it is not used.
 Local Windows PHP has no CA bundle by default, so calls to Google fail with cURL error 60 on this machine only; set `curl.cainfo` in php.ini (Linux servers already have one).
 
 **Cost** (firebase.google.com/pricing and the FCM quota page): FCM is free. Default quota 600,000 messages/minute per

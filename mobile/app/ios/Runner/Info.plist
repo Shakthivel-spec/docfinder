@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>DocFinder</string>
+	<string>Doctor Around</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -48,11 +48,11 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>DocFinder uses your camera only during a video consultation with your doctor. Nothing is recorded.</string>
+	<string>Doctor Around uses your camera only during a video consultation with your doctor. Nothing is recorded.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>DocFinder reads a photo you choose, only to set your profile picture.</string>
+	<string>Doctor Around reads a photo you choose, only to set your profile picture.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>DocFinder uses your microphone only during a video consultation with your doctor. Nothing is recorded.</string>
+	<string>Doctor Around uses your microphone only during a video consultation with your doctor. Nothing is recorded.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<!-- Keeps call audio running if the app is sent to the background mid-consultation. -->

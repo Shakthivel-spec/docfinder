@@ -69,7 +69,7 @@ sandbox, against Firebase, or in a live two-party Agora call.**
 ## 4. Database changes (10 migrations, all additive)
 
 `system_errors`; `hospitals`, `subscription_plans`, `admin_roles`, `admin_role_permission`, `users.hospital_id`,
-`users.admin_role_id`, `appointments.hospital_id` (existing data is moved into one default hospital, "DocFinder Clinic");
+`users.admin_role_id`, `appointments.hospital_id` (existing data is moved into one default hospital, "Doctor Around Clinic");
 `payments` extended (`merchant_order_id`, `patient_id`, `hospital_id`, `channel`, `gateway_state`, refund columns...) and
 `payment_events`; `video_sessions.ended_by`, `appointments.overrun_notified_at / delay_notified_at / delay_minutes /
 estimated_start_at`; `conversations`, `chat_messages`. The seeder adds the CRUD permission catalogue and the built-in

@@ -29,7 +29,7 @@ class DevelopmentSeeder extends Seeder
 
         // One demo hospital owns the sample doctors; its administrator sees only this hospital's data.
         $hospital = \App\Models\Hospital::firstOrCreate(['slug' => 'doctorapp-clinic'], [
-            'name' => 'DocFinder Clinic', 'city' => 'Chennai', 'status' => 'active', 'subscription_status' => 'active',
+            'name' => 'Doctor Around Clinic', 'city' => 'Chennai', 'status' => 'active', 'subscription_status' => 'active',
         ]);
         $this->account('Hospital Admin', 'hospital@doctorapp.test', Role::Admin, $password, [
             'is_super_admin' => false, 'hospital_id' => $hospital->id,

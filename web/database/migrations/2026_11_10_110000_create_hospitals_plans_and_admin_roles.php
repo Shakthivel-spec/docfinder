@@ -72,7 +72,7 @@ return new class extends Migration
         $hasData = DB::table('users')->whereIn('role', ['doctor', 'admin'])->exists() || DB::table('appointments')->exists();
         if ($hasData) {
             $hospitalId = DB::table('hospitals')->insertGetId([
-                'name' => 'DocFinder Clinic', 'slug' => 'doctorapp-clinic', 'status' => 'active',
+                'name' => 'Doctor Around Clinic', 'slug' => 'doctorapp-clinic', 'status' => 'active',
                 'subscription_status' => 'active', 'created_at' => now(), 'updated_at' => now(),
             ]);
             DB::table('users')->where('role', 'doctor')->update(['hospital_id' => $hospitalId]);

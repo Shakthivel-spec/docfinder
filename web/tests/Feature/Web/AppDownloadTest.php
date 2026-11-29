@@ -14,7 +14,7 @@ class AppDownloadTest extends TestCase
     private function publish(array $over = []): void
     {
         app(AppRelease::class)->save($over + [
-            'download_enabled' => true, 'apk_url' => 'https://downloads.doctorapp-example.com/DocFinder-1.2.0.apk', 'play_store_url' => '',
+            'download_enabled' => true, 'apk_url' => 'https://downloads.doctorapp-example.com/DoctorAround-1.2.0.apk', 'play_store_url' => '',
             'version' => '1.2.0', 'min_android' => 'Android 8.0 (API 26) or newer', 'size_mb' => 48.5, 'released_on' => '2026-11-09',
             'release_notes' => "Secure payments\nChat with your doctor", 'sha256' => str_repeat('a', 64),
         ]);
@@ -43,7 +43,7 @@ class AppDownloadTest extends TestCase
         $html = $this->get('/download')->getContent();
         $this->assertStringContainsString(route('download.apk'), $html);
         $this->assertStringNotContainsString('downloads.doctorapp-example.com', $html, 'the real URL is not printed on the page');
-        $this->get('/download/apk')->assertRedirect('https://downloads.doctorapp-example.com/DocFinder-1.2.0.apk');
+        $this->get('/download/apk')->assertRedirect('https://downloads.doctorapp-example.com/DoctorAround-1.2.0.apk');
     }
 
     public function test_adding_a_play_store_link_later_leads_with_play_and_keeps_the_apk(): void
@@ -65,7 +65,7 @@ class AppDownloadTest extends TestCase
     public function test_unsafe_addresses_are_never_offered(): void
     {
         foreach (['http://downloads.example-site.com/a.apk', 'https://127.0.0.1/a.apk', 'https://192.168.1.20/a.apk', 'https://localhost/a.apk', 'https://intranet/a.apk',
-            'https://user:pw@downloads.example-site.com/a.apk', 'https://my-pc.local/a.apk', 'ftp://x.com/a.apk', 'C:\\builds\\DocFinder.apk', '/var/www/DocFinder/public/a.apk'] as $bad) {
+            'https://user:pw@downloads.example-site.com/a.apk', 'https://my-pc.local/a.apk', 'ftp://x.com/a.apk', 'C:\\builds\\DoctorAround.apk', '/var/www/DoctorAround/public/a.apk'] as $bad) {
             $this->publish(['apk_url' => $bad]);
             $this->assertFalse(app(AppRelease::class)->apkAvailable(), "{$bad} must be refused");
             $this->get('/download')->assertDontSee('Download APK');
@@ -84,7 +84,7 @@ class AppDownloadTest extends TestCase
         $this->put('/admin/app-release', ['download_enabled' => '1', 'apk_url' => 'https://downloads.doctorapp-example.com/a.apk'])->assertSessionHasErrors('version');
 
         $this->put('/admin/app-release', [
-            'download_enabled' => '1', 'apk_url' => 'https://downloads.doctorapp-example.com/DocFinder.apk', 'version' => '2.0.0',
+            'download_enabled' => '1', 'apk_url' => 'https://downloads.doctorapp-example.com/DoctorAround.apk', 'version' => '2.0.0',
             'size_mb' => '51.2', 'min_android' => 'Android 9', 'release_notes' => 'First public release',
         ])->assertSessionHasNoErrors();
 

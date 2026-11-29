@@ -59,7 +59,7 @@ test.describe('Sign in with Google / Microsoft', () => {
 
   test('the home page hero has no previous/next arrow buttons', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('region', { name: 'DocFinder highlights' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Doctor Around highlights' })).toBeVisible();
     await expect(page.getByRole('button', { name: /Previous slide|Next slide/ })).toHaveCount(0);
     await expect(page.getByRole('tab')).toHaveCount(4); // the dots stay
   });

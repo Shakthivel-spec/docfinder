@@ -39,7 +39,7 @@
         <button type="button" class="flex h-11 w-11 items-center justify-center rounded-md text-ink-soft hover:bg-sand" @click="openDrawer($event)" aria-label="Open menu" :aria-expanded="drawer">
             <x-icon name="menu" class="h-6 w-6" />
         </button>
-        <a href="{{ $home }}" class="font-semibold">{{ config('app.name') }} <span class="font-normal text-ink-muted">{{ $area }}</span></a>
+        <a href="{{ $home }}" class="flex items-center gap-2 font-semibold"><img src="{{ asset('brand/mark.png') }}" alt="" width="28" height="28" class="h-7 w-7 object-contain">{{ config('app.name') }} <span class="font-normal text-ink-muted">{{ $area }}</span></a>
         <a href="{{ route($inboxRoute) }}" class="relative ml-auto flex h-11 w-11 items-center justify-center rounded-md text-ink-soft hover:bg-sand" aria-label="Notifications{{ $unreadNotes ? ', '.$unreadNotes.' unread' : '' }}" data-bell>
             <x-icon name="bell" class="h-5 w-5" />@if ($unreadNotes)<span class="absolute right-1.5 top-1.5 min-w-[1.1rem] rounded-full bg-brand-700 px-1 text-center text-[0.65rem] font-semibold leading-[1.1rem] text-white">{{ $unreadNotes > 99 ? '99+' : $unreadNotes }}</span>@endif
         </a>
@@ -55,10 +55,10 @@
            :inert="sidebarHidden"
            :role="small ? 'dialog' : null" :aria-modal="small && drawer ? 'true' : null" aria-label="Navigation">
         <div class="rail-center flex h-14 shrink-0 items-center justify-between border-b border-line px-4 short:h-12">
-            <a href="{{ $home }}" class="flex items-baseline gap-2 font-semibold tracking-tight" title="{{ config('app.name') }}">
+            <a href="{{ $home }}" class="flex items-center gap-2 font-semibold tracking-tight" title="{{ config('app.name') }}">
+                <img src="{{ asset('brand/mark.png') }}" alt="" width="32" height="32" class="h-8 w-8 shrink-0 object-contain">
                 <span class="rail-hide">{{ config('app.name') }}</span>
                 <span class="rail-hide text-xs font-normal text-ink-muted">{{ $area }}</span>
-                <span class="rail-only text-lg">{{ mb_substr(config('app.name'), 0, 1) }}</span>
             </a>
             <button type="button" class="flex h-11 w-11 items-center justify-center rounded-md text-ink-muted hover:bg-sand lg:hidden" @click="closeDrawer()" aria-label="Close menu"><x-icon name="x" class="h-6 w-6" /></button>
         </div>

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  End-to-end smoke test against a RUNNING DocFinder (real HTTP, real sessions, CSRF, compiled assets).
+  End-to-end smoke test against a RUNNING Doctor Around (real HTTP, real sessions, CSRF, compiled assets).
 
 .DESCRIPTION
   Requires the development seed (php artisan migrate:fresh --seed) and the shared dev password.

@@ -14,13 +14,13 @@
             Downloads are available
         </label>
         <div class="grid gap-5 sm:grid-cols-2">
-            <x-field name="apk_url" type="url" label="APK download URL (https)" :value="$r['apk_url']" class="sm:col-span-2" placeholder="https://downloads.your-domain.com/DocFinder-1.0.0.apk" help="A public https address. IP addresses, localhost and internal hosts are rejected." />
+            <x-field name="apk_url" type="url" label="APK download URL (https)" :value="$r['apk_url']" class="sm:col-span-2" placeholder="https://downloads.your-domain.com/DoctorAround-1.0.0.apk" help="A public https address. IP addresses, localhost and internal hosts are rejected." />
             <x-field name="play_store_url" type="url" label="Google Play URL (when available)" :value="$r['play_store_url']" class="sm:col-span-2" placeholder="https://play.google.com/store/apps/details?id=…" />
             <x-field name="version" label="Current version" :value="$r['version']" placeholder="1.0.0" />
             <x-field name="released_on" type="date" label="Released on" :value="$r['released_on']" />
             <x-field name="size_mb" type="number" step="0.1" min="0.1" label="File size (MB)" :value="$r['size_mb']" />
             <x-field name="min_android" label="Minimum Android" :value="$r['min_android']" />
-            <x-field name="sha256" label="SHA-256 checksum (optional)" :value="$r['sha256']" class="sm:col-span-2" help="Lets people verify the file. Run: certutil -hashfile DocFinder.apk SHA256" />
+            <x-field name="sha256" label="SHA-256 checksum (optional)" :value="$r['sha256']" class="sm:col-span-2" help="Lets people verify the file. Run: certutil -hashfile DoctorAround.apk SHA256" />
         </div>
         <x-textarea name="release_notes" label="Release notes" :value="$r['release_notes']" rows="5" maxlength="2000" help="One change per line." />
         <div class="flex items-center justify-between gap-3">

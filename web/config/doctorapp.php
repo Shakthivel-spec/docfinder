@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| DocFinder platform configuration
+| Doctor Around platform configuration
 |--------------------------------------------------------------------------
 | Values under "defaults" are the factory settings for the admin-editable
 | platform settings (stored in the `settings` table). Everything else is

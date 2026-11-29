@@ -13,7 +13,7 @@ test.describe('Landing page', () => {
     }
     await expect(page.getByRole('banner').getByRole('link', { name: /Admin Login/ })).toBeVisible();
     await expect(page.getByText(/doctor login/i)).toHaveCount(0);
-    for (const heading of ['Find the Right Doctor for You', 'Popular Specialities', 'Featured Doctors', 'How It Works', 'Online Video Consultation', 'Why Choose DocFinder?', 'Frequently Asked Questions']) {
+    for (const heading of ['Find the Right Doctor for You', 'Popular Specialities', 'Featured Doctors', 'How It Works', 'Online Video Consultation', 'Why Choose Doctor Around?', 'Frequently Asked Questions']) {
       await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
     }
     await expect(page.getByText('What Our Patients Say')).toHaveCount(0); // hidden until real quotes are configured
@@ -35,7 +35,7 @@ test.describe('Landing page', () => {
 
   test('hero carousel: dots, no arrow buttons, and automatic sliding', async ({ page }) => {
     await page.goto('/');
-    const carousel = page.getByRole('region', { name: 'DocFinder highlights' });
+    const carousel = page.getByRole('region', { name: 'Doctor Around highlights' });
     // Each slide = one photo pane + one text pane (headline, description, CTAs). Only the active pair is visible.
     const photos = carousel.locator('.hero-img');
     const texts = carousel.locator('.hero-text');

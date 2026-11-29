@@ -35,7 +35,7 @@ class SocialAuthResult {
 ///
 ///  1. The app opens `{server}/auth/{provider}/redirect?portal=...&client=app&challenge=...` in the browser.
 ///  2. The person signs in with the provider; OUR SERVER (which holds the client secret) verifies the identity and decides
-///     which DocFinder account it is (a patient email on the doctor door is refused, doctors are never created...).
+///     which Doctor Around account it is (a patient email on the doctor door is refused, doctors are never created...).
 ///  3. The server redirects to `doctorapp://auth/callback?code=...&state=...` and the app receives it.
 ///  4. The app swaps the one-time code (+ PKCE verifier) for its API token. No provider secret is ever in the app.
 class SocialSignIn {

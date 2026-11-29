@@ -29,7 +29,7 @@ void main() {
     test('a request reads its category, status, appointment and messages', () {
       final r = SupportRequest.fromJson(_request(messages: [
         {'id': 1, 'from': 'requester', 'sender': 'You', 'body': 'Please move it', 'created_at': '2026-11-12T09:00:00+00:00'},
-        {'id': 2, 'from': 'staff', 'sender': 'DocFinder Support', 'body': 'Done', 'created_at': '2026-11-12T10:00:00+00:00'},
+        {'id': 2, 'from': 'staff', 'sender': 'Doctor Around Support', 'body': 'Done', 'created_at': '2026-11-12T10:00:00+00:00'},
         {'id': 3, 'from': 'system', 'sender': 'System', 'body': 'Status changed', 'created_at': '2026-11-12T10:01:00+00:00'},
       ]));
       expect(r.reference, 'SR-ABC1234');

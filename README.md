@@ -1,4 +1,4 @@
-# DocFinder
+# Doctor Around
 
 Doctor appointment booking and online video consultation platform.
 

@@ -93,7 +93,7 @@ class UserFactory extends Factory
     {
         return \App\Models\Hospital::firstOrCreate(
             ['slug' => 'doctorapp-clinic'],
-            ['name' => 'DocFinder Clinic', 'status' => 'active', 'subscription_status' => 'active'],
+            ['name' => 'Doctor Around Clinic', 'status' => 'active', 'subscription_status' => 'active'],
         )->id;
     }
 

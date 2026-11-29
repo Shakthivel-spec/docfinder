@@ -29,7 +29,7 @@
         [
             'doctor-teleconsult.webp', 'An Indian doctor in a white coat on a video consultation', 746, 933, 'object-[50%_6%]', false,
             'Video Consultation From the Comfort of Home',
-            'Meet your doctor face to face on a secure video call, in the DocFinder mobile app.',
+            'Meet your doctor face to face on a secure video call, in the Doctor Around mobile app.',
             ['Get the App', '#get-app'], ['Explore Doctors', route('doctors.index').'#results'],
         ],
     ];
@@ -68,7 +68,7 @@
      On desktop the block (headline, CTAs, numbers, search bar) fits the first screen; below lg it stacks. --}}
 <section id="top" x-data="carousel({ count: {{ count($slides) }}, interval: 6500 })" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false"
          @keydown.left="prev()" @keydown.right="next()" @touchstart.passive="onTouchStart($event)" @touchend.passive="onTouchEnd($event)"
-         role="region" aria-roledescription="carousel" aria-label="DocFinder highlights"
+         role="region" aria-roledescription="carousel" aria-label="Doctor Around highlights"
          class="relative isolate overflow-hidden bg-[#e6f6f3] lg:h-[clamp(490px,calc(100svh-64px),920px)]">
     {{-- 1. Background photos (cover), cross-fading --}}
     <div class="absolute inset-0 -z-20" aria-hidden="true">

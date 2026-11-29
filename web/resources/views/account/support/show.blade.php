@@ -18,7 +18,7 @@
                 @else
                     <div class="flex {{ $mine ? 'justify-end' : 'justify-start' }}">
                         <div class="max-w-[85%] rounded-2xl px-4 py-3 text-sm {{ $mine ? 'bg-brand-700 text-white' : 'border border-line bg-white text-ink' }}">
-                            <p class="text-xs font-semibold {{ $mine ? 'text-white/80' : 'text-ink-muted' }}">{{ $mine ? 'You' : 'DocFinder Support' }}</p>
+                            <p class="text-xs font-semibold {{ $mine ? 'text-white/80' : 'text-ink-muted' }}">{{ $mine ? 'You' : 'Doctor Around Support' }}</p>
                             <p class="mt-0.5 whitespace-pre-line break-words">{{ $m->body }}</p>
                             <p class="mt-1 text-[0.7rem] {{ $mine ? 'text-white/70' : 'text-ink-muted' }}">{{ $m->created_at->setTimezone($timezone)->format('j M Y, g:i A') }}</p>
                         </div>

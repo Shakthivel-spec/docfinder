@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'app_config.dart';
 import 'providers.dart';
 import 'role_backdrop.dart';
 import 'role_theme.dart';
@@ -48,8 +49,9 @@ class AppBackButton extends StatelessWidget {
 bool reducedMotion(BuildContext context) =>
     MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-/// The brand mark, used on the splash, login and onboarding so they stay identical: a rounded teal medical cross
-/// with a lighter inner cross (the same mark as the website).
+/// The Doctor Around brand mark (medical cross, doctor and swoosh), used on the splash, login and onboarding so they
+/// stay identical to the website. [light] puts it on a white rounded tile, for use on a coloured background.
+/// The artwork is `assets/images/logo_mark.png`, built from the brand image by `web/scripts/build-brand.php`.
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.size = 56, this.light = false});
 
@@ -57,57 +59,34 @@ class AppLogo extends StatelessWidget {
   final bool light;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-        label: 'DocFinder logo',
-        image: true,
-        child: ExcludeSemantics(
-          child: SizedBox(
-            width: size,
-            height: size,
-            child: CustomPaint(painter: _LogoPainter(light: light)),
-          ),
+  Widget build(BuildContext context) {
+    final mark = Image.asset(
+      'assets/images/logo_mark.png',
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.high,
+      // A missing or undecodable asset must never break a screen: draw nothing rather than throw.
+      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+    );
+    return Semantics(
+      label: '${AppConfig.appName} logo',
+      image: true,
+      child: ExcludeSemantics(
+        child: SizedBox(
+          width: size,
+          height: size,
+          child: light
+              ? DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(size * 0.26),
+                  ),
+                  child: Padding(padding: EdgeInsets.all(size * 0.12), child: mark),
+                )
+              : mark,
         ),
-      );
-}
-
-class _LogoPainter extends CustomPainter {
-  const _LogoPainter({required this.light});
-
-  final bool light;
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final w = s.width / 40;
-    RRect r(double l, double t, double rr, double b, double rad) =>
-        RRect.fromLTRBR(l * w, t * w, rr * w, b * w, Radius.circular(rad * w));
-    // Two rounded bars joined into a cross, in a 40x40 box as on the website logo.
-    final cross = Path.combine(
-      PathOperation.union,
-      Path()..addRRect(r(2, 12, 38, 28, 3.5)),
-      Path()..addRRect(r(12, 2, 28, 38, 3.5)),
-    );
-    canvas.drawPath(
-      cross,
-      Paint()
-        ..shader = (light
-                ? const LinearGradient(colors: [Colors.white, Colors.white])
-                : AppTheme.brandGradient)
-            .createShader(Offset.zero & s),
-    );
-    // The lighter inner cross.
-    final inner = Path.combine(
-      PathOperation.union,
-      Path()..addRect(Rect.fromLTRB(18 * w, 12 * w, 22 * w, 28 * w)),
-      Path()..addRect(Rect.fromLTRB(12 * w, 18 * w, 28 * w, 22 * w)),
-    );
-    canvas.drawPath(
-      inner,
-      Paint()..color = light ? AppTheme.brand : Colors.white.withValues(alpha: 0.92),
+      ),
     );
   }
-
-  @override
-  bool shouldRepaint(_LogoPainter old) => old.light != light;
 }
 
 /// A white card surface: a hairline border and a soft

@@ -1,4 +1,4 @@
-# DocFinder REST API v1
+# Doctor Around REST API v1
 
 Base URL: `https://<host>/api/v1`. JSON in, JSON out. Used by the Flutter app (and any other client). The web
 portals use the same services, so the rules are identical on every channel.

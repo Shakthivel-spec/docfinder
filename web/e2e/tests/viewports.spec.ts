@@ -42,7 +42,7 @@ for (const vp of VIEWPORTS) {
       await page.waitForTimeout(1300);
       // The hero spans the whole width and the headline sits inside it.
       const text = await page.getByRole('heading', { level: 1 }).boundingBox();
-      const slider = await page.getByRole('region', { name: 'DocFinder highlights' }).boundingBox();
+      const slider = await page.getByRole('region', { name: 'Doctor Around highlights' }).boundingBox();
       expect(slider!.width).toBeGreaterThanOrEqual(vp.width - 20);
       expect(slider!.height).toBeGreaterThanOrEqual(400);
       expect(text!.x).toBeGreaterThanOrEqual(slider!.x);
