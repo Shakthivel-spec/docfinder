@@ -11,14 +11,12 @@
 <body class="guest relative h-[100dvh] overflow-hidden bg-deep">
 <div id="nav-progress" aria-hidden="true"></div>
 
-{{-- Full-screen photo background (fixed, decorative): a blurred copy covers every edge, the sharp photo of an Indian
-     doctor stands at the right and fades into it (no frame), a deep-teal wash on the left keeps the form and footer
-     readable, and animated graphics (components/hero-fx) sit on top. Credit: public/images/hero/CREDITS.md --}}
+{{-- Full-screen decorative background: a doctor portrait in a gradient circle at the right (public/images/hero/CREDITS.md), a deep-teal
+     wash on the left keeps the form and footer readable. No animated lines or floating bubbles. --}}
 <div class="fixed inset-0 -z-10 overflow-hidden bg-deep" aria-hidden="true">
-    <x-doctor-illustration class="absolute inset-y-[6%] right-0 h-[88%] w-auto max-w-none opacity-40 lg:right-[2%] lg:opacity-100" aria-hidden="true" role="presentation" />
+    <x-doctor-portrait class="!absolute right-[3%] top-1/2 !w-[min(30rem,44vw)] -translate-y-1/2 opacity-30 lg:opacity-100" aria-hidden="true" role="presentation" />
     <div class="absolute inset-0 bg-gradient-to-b from-deep/80 via-brand-900/50 to-deep/90 lg:bg-gradient-to-r lg:from-deep lg:via-brand-900/70 lg:to-deep/10"></div>
     <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-deep/90 to-transparent"></div>
-    <x-hero-fx dark />
 </div>
 
 {{-- Content: form card on the left, headline and feature tiles over the photo on the right (lg+). The page is exactly one
@@ -46,7 +44,7 @@
     </div>
 
     <aside class="relative hidden min-h-0 lg:block" aria-hidden="true">
-        <span class="glass-strong absolute right-10 top-[14%] flex animate-float items-center gap-3 rounded-xl px-4 py-3 short:top-[9%]">
+        <span class="glass-strong absolute right-10 top-[14%] flex items-center gap-3 rounded-xl px-4 py-3 short:top-[9%]">
             <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700"><x-icon name="badge-check" class="h-5 w-5" /></span>
             <span class="leading-tight"><span class="block text-sm font-semibold text-navy">Verified Doctors</span><span class="block text-xs text-ink-soft">Checked by our team</span></span>
         </span>

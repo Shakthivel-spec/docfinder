@@ -403,27 +403,28 @@ class ClientRound1122Test extends TestCase
 
     // --- UI refresh: hero, woman-doctor artwork -------------------------------------------------------
 
-    public function test_the_landing_hero_uses_the_new_design_with_the_drawn_doctor_and_no_stock_photo(): void
+    public function test_the_landing_hero_has_the_young_woman_doctor_as_background_with_lungs_and_no_cartoon(): void
     {
         $html = $this->get(route('home'))->assertOk()->getContent();
 
-        $this->assertStringContainsString('hero-v2', $html, 'the new blue hero');
-        $this->assertStringContainsString('hero-watermark', $html, 'big brand watermark behind the hero');
-        $this->assertStringContainsString('hero-arch', $html, 'portrait in an arch');
+        $this->assertStringContainsString('hero-v2', $html, 'the light-blue honeycomb hero');
+        $this->assertStringContainsString('hero-photo', $html, 'full-height photo background');
+        $this->assertStringContainsString('viewBox="0 0 400 460"', $html, 'the lungs illustration');
+        $this->assertStringContainsString('images/hero/doctor-young.webp', $html, 'the licensed young doctor photograph');
+        $this->assertStringNotContainsString('hero-arch', $html, 'the small arch frame is gone');
         $this->assertStringContainsString('aria-label="Quick actions"', $html, 'quick-action cards');
         $this->assertStringContainsString('role="search"', $html, 'the search bar is still in the hero');
         $this->assertStringContainsString('Consult Expert Doctors', $html);
-        $this->assertStringContainsString('A woman doctor in a white coat with a stethoscope', $html, 'the drawn doctor');
-        $this->assertStringNotContainsString('doctor-female.webp', $html, 'no stock photograph of a real person');
+        $this->assertStringNotContainsString('viewBox="0 0 440 560"', $html, 'the drawn cartoon doctor is gone');
         $this->assertStringNotContainsString('hero-path', $html, 'the old animated paths are gone');
     }
 
-    public function test_the_sign_in_pages_use_the_drawn_doctor_and_still_have_the_back_to_website_link(): void
+    public function test_the_sign_in_pages_use_the_doctor_portrait_and_still_have_the_back_to_website_link(): void
     {
         foreach (['admin.login', 'doctor.login', 'patient.login'] as $route) {
             $html = $this->get(route($route))->assertOk()->getContent();
-            $this->assertStringContainsString('viewBox="0 0 440 560"', $html, $route);
-            $this->assertStringNotContainsString('doctor-female.webp', $html, $route);
+            $this->assertStringContainsString('portrait-disc', $html, $route);
+            $this->assertStringNotContainsString('viewBox="0 0 440 560"', $html, $route);
             $this->assertStringContainsString('Back to', $html, $route);
         }
     }

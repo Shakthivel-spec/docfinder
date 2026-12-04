@@ -217,3 +217,10 @@ downloaded PDF. It signs in as both doctors and both patients and checks authori
   Raw exceptions are never shown.
 * **Token handling.** Bearer token in the platform keystore (`flutter_secure_storage`); onboarding flag in
   `shared_preferences`. A 401 on any authenticated call signs the user out.
+
+## Play Store screenshots
+
+`flutter test tool/store_screenshots_test.dart` renders the real app screens (own widgets, bundled fonts) with **sample data** into
+`build/store_screenshots/*.png` at 1080x1920. They are renders from the test renderer, not captures from a phone. The test font set has
+no emoji, so the greeting's emoji on the patient home shows as a missing-glyph box: paint over it (the box is at about x 516-556,
+y 42-88) before using the picture.

@@ -129,8 +129,8 @@ for (const vp of [{ width: 1920, height: 880 }, { width: 1536, height: 680 }, { 
   });
 }
 
-// Nothing in the hero may collide: headline, CTAs and the live numbers sit above the quick cards and the search bar, and the
-// arch portrait stays beside the text (not under it) on desktop.
+// Nothing in the hero may collide: the live numbers sit above the quick cards and the search bar, and the doctor portrait stays beside the
+// headline (not under it) on desktop.
 for (const vp of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }, { width: 1280, height: 560 }]) {
   test(`hero content does not collide at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
@@ -139,12 +139,12 @@ for (const vp of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, {
     const stats = (await page.locator('#top ul[aria-label="At a glance"]').boundingBox())!;
     const cards = (await page.locator('#top ul[aria-label="Quick actions"]').boundingBox())!;
     const search = (await page.locator('#top form').boundingBox())!;
-    const arch = (await page.locator('#top .hero-arch').boundingBox())!;
     const text = (await page.locator('#top h1').boundingBox())!;
     expect(stats.y + stats.height, 'stats end above the quick cards').toBeLessThanOrEqual(cards.y);
     expect(cards.y + cards.height, 'quick cards end above the search bar').toBeLessThanOrEqual(search.y);
-    expect(arch.x, 'portrait sits to the right of the headline block').toBeGreaterThan(text.x + 300);
-    expect(text.x + text.width, 'headline stays left of the portrait').toBeLessThanOrEqual(arch.x + 20);
+    const photo = (await page.locator('#top .hero-photo').boundingBox())!;
+    expect(photo.x + photo.width, 'the photo reaches the right edge of the window').toBeGreaterThanOrEqual(vp.width - 2);
+    expect(text.x + text.width, 'the headline stays within its left column').toBeLessThanOrEqual(photo.x + photo.width * 0.6);
   });
 }
 
@@ -180,3 +180,19 @@ test('admin login keeps validation and the forgot-password link working on a pho
   await expect(page).toHaveURL(/forgot-password/);
   await expect(page.getByRole('heading', { name: 'Forgot your password?' })).toBeVisible();
 });
+
+// The arch portrait and the lungs art on the home hero must stay fully inside the window.
+for (const width of [1024, 1280, 1366, 1536, 1920]) {
+  test(`hero photo and lungs stay inside the window at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.waitForTimeout(600);
+    const box = (await page.locator('#top .hero-photo').boundingBox())!;
+    expect(box.x, 'photo left edge').toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width, 'photo right edge').toBeLessThanOrEqual(width + 1);
+    if (width >= 1280) {
+      const lungs = (await page.locator('#top svg[viewBox="0 0 400 460"]').boundingBox())!;
+      expect(lungs.x + lungs.width, 'lungs right edge').toBeLessThanOrEqual(width);
+    }
+  });
+}

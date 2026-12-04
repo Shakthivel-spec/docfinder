@@ -34,80 +34,62 @@
     ];
 @endphp
 
-{{-- Hero: soft blue gradient, a giant brand watermark, an arch-framed portrait with floating glass cards, quick-action cards and
-     the search bar. One static composition (no carousel). The portrait is a drawn original artwork (components/doctor-illustration), not a photograph. Styles: .hero-v2 and friends in resources/css/app.css. --}}
+{{-- Hero (reference: a "Nuvica" medical landing hero, in the site's green): the young woman doctor is the full-height background on the
+     right and fades into the pale-green page on the left; headline, call to action and live numbers sit on the left, lungs art and floating
+     cards on the photo, then quick-action cards and the search bar. One static composition (no carousel). The photograph is a licensed
+     stock photo (credits: public/images/hero/CREDITS.md); the lungs are original vector art (components/lungs-illustration).
+     Styles: .hero-v2, .hero-photo in resources/css/app.css. --}}
 <section id="top" role="region" aria-label="Engal Doctor highlights" class="hero-v2 relative isolate overflow-hidden">
-    <span class="hero-watermark" aria-hidden="true">Engal Doctor</span>
-    <div class="hero-glow left-[-8%] top-[18%] h-72 w-72 bg-[#8fb9ff]/60" aria-hidden="true"></div>
-    <div class="hero-glow bottom-[10%] right-[-6%] h-80 w-80 bg-[#7fe3d6]/50" aria-hidden="true"></div>
-
-    <div class="wrap relative">
-        <div class="grid items-center gap-8 pb-6 pt-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)_minmax(0,0.65fr)] lg:gap-5 lg:pb-8 lg:pt-14 xl:gap-10">
-            {{-- Text --}}
-            <div class="relative z-10 min-w-0">
-                <span class="inline-flex animate-fade-up items-center gap-2 rounded-full bg-white/80 px-3.5 py-1 text-xs font-semibold text-[#1d63e6] ring-1 ring-[#1d63e6]/15 backdrop-blur">
-                    <span class="h-1.5 w-1.5 animate-flash rounded-full bg-[#12b8c8]"></span>Find · Book · Consult
+    <div class="wrap">
+        <div class="grid items-center gap-6 pb-4 pt-6 lg:pb-5 lg:pt-8">
+            {{-- Text (left) --}}
+            <div class="relative z-10 min-w-0 lg:max-w-[46%]">
+                <span class="inline-flex animate-fade-up items-center gap-2 rounded-full bg-white/80 px-3.5 py-1 text-xs font-semibold text-brand-800 ring-1 ring-brand-200 backdrop-blur">
+                    <span class="h-1.5 w-1.5 animate-flash rounded-full bg-brand-500"></span>Find · Book · Consult
                 </span>
-                <h1 class="mt-4 text-[clamp(2rem,4.3vw,3.35rem)] font-extrabold leading-[1.03] tracking-tight text-navy">
+                <h1 class="mt-3 text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold leading-[1.05] tracking-tight text-navy">
                     Consult Expert Doctors <span class="hero-grad">Anytime, Anywhere</span>
                 </h1>
-                <p class="mt-4 max-w-[30rem] text-[0.98rem] leading-relaxed text-navy/75">Book appointments with verified doctors and get quality healthcare, by video from the app.</p>
-                <div class="mt-6 flex flex-wrap items-center gap-3">
-                    <a href="{{ route('doctors.index') }}" class="group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-[#0b2a6f] py-1.5 pl-6 pr-1.5 text-[0.95rem] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(11,42,111,.8)] transition hover:bg-[#0a2260]">
+                <p class="mt-3 max-w-[30rem] text-[0.98rem] leading-relaxed text-navy/75">Book appointments with verified doctors and get quality healthcare, by video from the app.</p>
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <a href="{{ route('doctors.index') }}" class="group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-brand-700 py-1.5 pl-6 pr-1.5 text-[0.95rem] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(10,104,98,.75)] transition hover:bg-brand-800">
                         Book an Appointment
-                        <span class="grid h-10 w-10 place-items-center rounded-full bg-white text-[#0b2a6f] transition-transform group-hover:rotate-45"><x-icon name="arrow-up-right" class="h-5 w-5" /></span>
+                        <span class="grid h-10 w-10 place-items-center rounded-full bg-white text-brand-800 transition-transform group-hover:rotate-45"><x-icon name="arrow-up-right" class="h-5 w-5" /></span>
                     </a>
-                    <a href="{{ route('doctors.index') }}#results" class="inline-flex min-h-[48px] items-center rounded-full border border-[#1d63e6]/25 bg-white/70 px-6 text-[0.95rem] font-semibold text-[#0b2a6f] backdrop-blur transition hover:bg-white">Explore Doctors</a>
+                    <a href="{{ route('doctors.index') }}#results" class="inline-flex min-h-[48px] items-center rounded-full border border-brand-300 bg-white/70 px-6 text-[0.95rem] font-semibold text-brand-800 backdrop-blur transition hover:bg-white">Explore Doctors</a>
                 </div>
-                <ul class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="At a glance">
+                <ul class="mt-6 grid max-w-[34rem] grid-cols-3 divide-x divide-brand-100 rounded-2xl border border-white/80 bg-white/75 py-3.5 shadow-glass backdrop-blur" aria-label="At a glance">
                     @foreach ([
-                        ['stethoscope', $doctorCount, $str($doctorCount, 'Verified Doctor')],
-                        ['users', $patientCount, $str($patientCount, 'Registered Patient')],
-                        ['heart', $specialties->count(), $str($specialties->count(), 'Speciality')],
-                    ] as $i => [$icon, $n, $label])
-                        <li class="flex items-center gap-3">
-                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#1d63e6] ring-1 ring-[#1d63e6]/15"><x-icon :name="$icon" class="h-5 w-5" /></span>
-                            <span class="leading-tight"><span class="block text-lg font-bold text-navy tnum" x-data="counter({ to: {{ (int) $n }} })" x-text="value">{{ $n }}</span><span class="block text-xs text-ink-soft">{{ $label }}</span></span>
+                        [$doctorCount, $str($doctorCount, 'Verified Doctor')],
+                        [$patientCount, $str($patientCount, 'Registered Patient')],
+                        [$specialties->count(), $str($specialties->count(), 'Speciality')],
+                    ] as [$n, $label])
+                        <li class="px-3 text-center leading-tight sm:px-5">
+                            <span class="block text-[1.6rem] font-extrabold text-navy tnum" x-data="counter({ to: {{ (int) $n }} })" x-text="value">{{ $n }}</span>
+                            <span class="mt-0.5 block text-xs font-medium text-ink-soft">{{ $label }}</span>
                         </li>
                     @endforeach
                 </ul>
             </div>
+        </div>
 
-            {{-- Portrait in an arch, with floating glass cards --}}
-            <div class="relative mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:max-w-none">
-                <div class="hero-arch">
-                    <x-doctor-illustration class="absolute inset-x-0 bottom-0 h-full w-full" />
-                </div>
-                <span class="glass-strong absolute -right-2 top-8 z-10 flex animate-float items-center gap-3 rounded-2xl px-3.5 py-2.5 sm:-right-6">
-                    <span class="leading-none"><span class="block text-2xl font-extrabold text-[#1d63e6] tnum" x-data="counter({ to: {{ (int) $doctorCount }} })" x-text="value">{{ $doctorCount }}</span><span class="mt-1 block text-[0.68rem] font-medium text-ink-soft">{{ $str($doctorCount, 'Verified Doctor') }}</span></span>
-                    <span class="grid h-9 w-9 place-items-center rounded-full bg-[#1d63e6]/10 text-[#1d63e6]"><x-icon name="badge-check" class="h-5 w-5" /></span>
-                </span>
-                <span class="glass-strong absolute -left-3 bottom-[16%] z-10 flex animate-float-alt items-center gap-3 rounded-2xl px-3.5 py-2.5 sm:-left-8">
-                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-[#1d63e6] text-white"><x-icon name="video" class="h-5 w-5" /></span>
-                    <span class="leading-tight"><span class="block text-sm font-semibold text-navy">Video Consultation</span><span class="block text-xs text-ink-soft">Consult from home</span></span>
-                </span>
-                <span class="glass-strong absolute -right-1 bottom-6 z-10 hidden animate-float items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-navy sm:flex lg:-right-4">
-                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>{{ $specialties->count() }} {{ $str($specialties->count(), 'Speciality') }}
-                </span>
-            </div>
-
-            {{-- Brand orb (desktop): the Engal Doctor mark in glass, in place of a photo --}}
-            <div class="relative mx-auto hidden min-h-[22rem] w-full max-w-[17rem] lg:block" aria-hidden="true">
-                <div class="hero-orb absolute left-1/2 top-4 -translate-x-1/2 animate-float-slow">
-                    <img src="{{ asset('brand/mark.png') }}" alt="" width="256" height="256" class="h-[62%] w-[62%] object-contain drop-shadow-[0_18px_28px_rgba(29,99,230,.35)]">
-                </div>
-                <span class="glass-strong absolute bottom-10 left-0 flex animate-float-alt items-center gap-3 rounded-2xl px-3.5 py-2.5">
-                    <span class="grid h-9 w-9 place-items-center rounded-lg bg-[#12b8c8]/15 text-[#0e8f9c]"><x-icon name="calendar-check" class="h-[18px] w-[18px]" /></span>
-                    <span class="leading-tight"><span class="block text-sm font-semibold text-navy">Instant Booking</span><span class="block text-xs text-ink-soft">Pick a free slot</span></span>
-                </span>
-                <span class="glass-strong absolute bottom-[4.5rem] right-0 flex animate-float items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-navy">
-                    <x-icon name="shield" class="h-4 w-4 text-[#1d63e6]" />Secure &amp; private
-                </span>
-            </div>
+        {{-- The photo: full-bleed on the right from lg (behind everything), a banner under the text on phones --}}
+        <div class="hero-photo relative -mx-4 mb-3 flex h-[340px] justify-center sm:-mx-8 lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:mb-0 lg:h-auto lg:w-[62%] lg:justify-end lg:pr-[21%]">
+            <img src="{{ asset('images/hero/doctor-young.webp') }}" alt="A smiling young woman doctor in a white coat and teal scrubs" width="1000" height="1500"
+                 class="hero-photo-img h-full w-auto max-w-none" fetchpriority="high">
+            <span class="glass-strong absolute right-[5%] top-[10%] z-10 hidden animate-float items-center sm:flex gap-3 rounded-2xl px-3.5 py-2.5">
+                <span class="leading-none"><span class="block text-2xl font-extrabold text-brand-700 tnum" x-data="counter({ to: {{ (int) $doctorCount }} })" x-text="value">{{ $doctorCount }}</span><span class="mt-1 block text-[0.68rem] font-medium text-ink-soft">{{ $str($doctorCount, 'Verified Doctor') }}</span></span>
+                <span class="grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-brand-700"><x-icon name="badge-check" class="h-5 w-5" /></span>
+            </span>
+            <span class="glass-strong absolute bottom-[36%] right-[5%] z-10 hidden animate-float items-center gap-3 rounded-2xl px-3.5 py-2.5 lg:flex">
+                <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-100 text-brand-700"><x-icon name="calendar-check" class="h-[18px] w-[18px]" /></span>
+                <span class="leading-tight"><span class="block text-sm font-semibold text-navy">Instant Booking</span><span class="block text-xs text-ink-soft">Pick a free slot</span></span>
+            </span>
+            <x-lungs-illustration class="absolute right-[3%] top-[30%] hidden w-[9.5rem] animate-float-slow opacity-95 xl:block 2xl:w-[11rem]" />
         </div>
 
         {{-- Quick cards --}}
-        <ul class="mt-2 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Quick actions">
+        <ul class="relative z-10 mt-2 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Quick actions">
             @foreach ([
                 ['search', 'Find a Doctor', 'Search by speciality', route('doctors.index')],
                 ['calendar-check', 'Book a Slot', 'Pick a free time', '#how'],
@@ -116,7 +98,7 @@
             ] as [$icon, $title, $sub, $href])
                 <li>
                     <a href="{{ $href }}" class="group relative flex h-full items-center gap-3 rounded-2xl border border-white/80 bg-white/75 p-3.5 shadow-glass backdrop-blur-xl transition duration-200 hover:-translate-y-1 hover:bg-white sm:p-4">
-                        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#1d63e6]/10 text-[#1d63e6]"><x-icon :name="$icon" class="h-6 w-6" /></span>
+                        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700"><x-icon :name="$icon" class="h-6 w-6" /></span>
                         <span class="min-w-0 leading-tight"><span class="block text-sm font-semibold text-navy">{{ $title }}</span><span class="mt-0.5 block text-xs text-ink-soft">{{ $sub }}</span></span>
                         <span class="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full bg-emerald-400 text-white transition-transform group-hover:rotate-45"><x-icon name="arrow-up-right" class="h-3.5 w-3.5" /></span>
                     </a>
@@ -125,11 +107,11 @@
         </ul>
 
         {{-- Search --}}
-        <div class="relative z-10 pb-6 pt-4 lg:pb-8" aria-label="Find a doctor" role="search">
+        <div class="relative z-10 pb-5 pt-3 lg:pb-6" aria-label="Find a doctor" role="search">
             <form action="{{ route('doctors.index') }}#results" method="GET"
                   class="grid items-center gap-3 rounded-2xl border border-white bg-white/90 p-3 shadow-glass backdrop-blur-xl sm:p-4 md:grid-cols-[1fr_1fr_auto] lg:grid-cols-[auto_1.2fr_1fr_auto] lg:gap-4">
                 <h2 class="flex items-center gap-3 text-[0.95rem] font-semibold leading-tight text-navy md:col-span-3 lg:col-span-1 lg:pr-2">
-                    <span class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1d63e6]/10 text-[#1d63e6] sm:flex"><x-icon name="stethoscope" class="h-5 w-5" /></span>
+                    <span class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 sm:flex"><x-icon name="stethoscope" class="h-5 w-5" /></span>
                     Find the Right Doctor for You
                 </h2>
                 <div class="relative">

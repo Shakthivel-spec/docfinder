@@ -56,13 +56,14 @@ test.describe('Landing page', () => {
     await expect(page.locator('#faq').getByText(/mobile app/).first()).toBeVisible();
   });
 
-  test('hero has the text on the left and the arch portrait on the right (desktop)', async ({ page }) => {
+  test('hero has the text on the left and the doctor photo as the background on the right (desktop)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.waitForTimeout(1200); // entrance animation
     const text = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
-    const photo = (await page.locator('#top .hero-arch').first().boundingBox())!;
-    expect(photo.x, 'photo is to the right of the headline').toBeGreaterThan(text.x + 300);
+    const photo = (await page.locator('#top .hero-photo').first().boundingBox())!;
+    expect(photo.x + photo.width, 'the photo runs to the right edge of the window').toBeGreaterThan(1200);
+    expect(photo.x, 'the photo starts to the right of the headline start').toBeGreaterThan(text.x + 100);
   });
 
   test('specialities row, featured doctors and their "view all" links', async ({ page }) => {
