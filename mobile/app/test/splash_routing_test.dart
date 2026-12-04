@@ -100,7 +100,7 @@ void main() {
       app.auth.onMe = () => gate.future;
       await app.pump(tester, settle: false); // /me is still in flight
 
-      expect(find.text('Doctor Around'), findsOneWidget);
+      expect(find.text('Engal Doctor'), findsOneWidget);
       expect(find.text('Hello, Priya'), findsNothing);
       expect(find.text('Choose Your Login'), findsNothing);
 

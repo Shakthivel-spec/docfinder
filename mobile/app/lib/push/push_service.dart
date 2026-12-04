@@ -96,7 +96,7 @@ class PushService {
     final android = _local.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     await android?.createNotificationChannel(const AndroidNotificationChannel(
       pushAndroidChannelId,
-      'Doctor Around notifications',
+      'Engal Doctor notifications',
       description: 'Appointments, payments, messages and consultation updates',
       importance: Importance.high,
     ));
@@ -118,7 +118,7 @@ class PushService {
       NotificationDetails(
         android: AndroidNotificationDetails(
           pushAndroidChannelId,
-          'Doctor Around notifications',
+          'Engal Doctor notifications',
           importance: Importance.high,
           priority: Priority.high,
           tag: n.android?.tag,

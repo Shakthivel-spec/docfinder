@@ -12,7 +12,7 @@ void main() {
 
   // A tall phone, so the whole menu is built without scrolling.
   void tallPhone(WidgetTester tester) {
-    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.physicalSize = const Size(800, 2300);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
   }

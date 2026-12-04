@@ -32,6 +32,8 @@ class SupportRequest extends Model
         'payment' => 'Payment issue',
         'video' => 'Video consultation issue',
         'other' => 'Other appointment-related issue',
+        // Google Play requires an account-deletion path inside the app: this request reaches the same support inbox.
+        'account_deletion' => 'Delete my account / my data',
     ];
 
     protected $guarded = ['id'];

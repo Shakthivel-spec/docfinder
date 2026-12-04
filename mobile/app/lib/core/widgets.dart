@@ -49,7 +49,7 @@ class AppBackButton extends StatelessWidget {
 bool reducedMotion(BuildContext context) =>
     MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-/// The Doctor Around brand mark (medical cross, doctor and swoosh), used on the splash, login and onboarding so they
+/// The Engal Doctor brand mark (medical cross, doctor and swoosh), used on the splash, login and onboarding so they
 /// stay identical to the website. [light] puts it on a white rounded tile, for use on a coloured background.
 /// The artwork is `assets/images/logo_mark.png`, built from the brand image by `web/scripts/build-brand.php`.
 class AppLogo extends StatelessWidget {

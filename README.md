@@ -1,4 +1,4 @@
-# Doctor Around
+# Engal Doctor
 
 Doctor appointment booking and online video consultation platform.
 

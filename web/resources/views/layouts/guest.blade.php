@@ -27,7 +27,7 @@
 <div class="relative mx-auto grid h-[100dvh] max-w-[1440px] overflow-hidden lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
     <div class="flex min-h-0 flex-col">
         <header class="g-header flex items-center justify-between px-5 sm:px-10">
-            <a href="{{ url('/') }}" aria-label="{{ config('app.name') }} home"><x-logo dark /></a>
+            <a href="{{ url('/') }}" aria-label="{{ config('app.name') }} home"><x-logo dark size="h-8" /></a>
             <a href="{{ url('/') }}" class="group inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition hover:text-white"><x-icon name="arrow-left" class="h-4 w-4 transition-transform group-hover:-translate-x-1" /> <span><span class="max-[400px]:hidden">Back to </span>website</span></a>
         </header>
 

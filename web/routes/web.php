@@ -68,6 +68,7 @@ Route::get('storage/{path}', function (string $path) {
 
 Route::get('terms', [PageController::class, 'terms'])->name('terms');
 Route::get('privacy', [PageController::class, 'privacy'])->name('privacy');
+Route::get('delete-account', [PageController::class, 'deleteAccount'])->name('delete-account');
 
 // Public doctor discovery (no private data; slots come from the public /api/v1 availability endpoints).
 Route::get('doctors', [DoctorController::class, 'index'])->name('doctors.index');

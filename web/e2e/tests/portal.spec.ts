@@ -57,11 +57,11 @@ test.describe('Sign in with Google / Microsoft', () => {
     expectNoConsoleErrors(consoleErrors);
   });
 
-  test('the home page hero has no previous/next arrow buttons', async ({ page }) => {
+  test('the home page hero has no slide arrows or dots', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('region', { name: 'Doctor Around highlights' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Engal Doctor highlights' })).toBeVisible();
     await expect(page.getByRole('button', { name: /Previous slide|Next slide/ })).toHaveCount(0);
-    await expect(page.getByRole('tab')).toHaveCount(4); // the dots stay
+    await expect(page.getByRole('tab')).toHaveCount(0); // the hero is one fixed composition: no slide dots either
   });
 });
 

@@ -1,6 +1,6 @@
 @extends('layouts.site')
 @section('title', $doctor->displayName())
-@section('description', $doctor->displayName().', '.$doctor->specialty->name.'. Book this doctor in the Doctor Around app.')
+@section('description', $doctor->displayName().', '.$doctor->specialty->name.'. Book this doctor in the Engal Doctor app.')
 
 @section('content')
 @php

@@ -401,19 +401,21 @@ class ClientRound1122Test extends TestCase
         $this->actingAs($this->admin(false))->post(route('admin.developer.test', 'mail'))->assertForbidden();
     }
 
-    // --- UI refresh: animated hero, new woman-doctor artwork -------------------------------------------------------
+    // --- UI refresh: hero, woman-doctor artwork -------------------------------------------------------
 
-    public function test_the_landing_hero_is_animated_and_no_longer_uses_the_old_woman_photo(): void
+    public function test_the_landing_hero_uses_the_new_design_with_the_drawn_doctor_and_no_stock_photo(): void
     {
         $html = $this->get(route('home'))->assertOk()->getContent();
 
-        $this->assertStringContainsString('class="hero-path"', $html, 'flowing background paths');
-        $this->assertStringContainsString('class="w ', $html, 'headline words animate in one by one');
-        $this->assertStringContainsString('hero-hl', $html, 'gradient headline words');
-        $this->assertStringContainsString('btn-shimmer', $html, 'shimmering call-to-action');
-        $this->assertStringContainsString('aria-label="Consult Expert Doctors Anytime, Anywhere"', $html, 'the headline stays readable for screen readers');
+        $this->assertStringContainsString('hero-v2', $html, 'the new blue hero');
+        $this->assertStringContainsString('hero-watermark', $html, 'big brand watermark behind the hero');
+        $this->assertStringContainsString('hero-arch', $html, 'portrait in an arch');
+        $this->assertStringContainsString('aria-label="Quick actions"', $html, 'quick-action cards');
+        $this->assertStringContainsString('role="search"', $html, 'the search bar is still in the hero');
+        $this->assertStringContainsString('Consult Expert Doctors', $html);
         $this->assertStringContainsString('A woman doctor in a white coat with a stethoscope', $html, 'the drawn doctor');
-        $this->assertStringNotContainsString('doctor-female.webp', $html);
+        $this->assertStringNotContainsString('doctor-female.webp', $html, 'no stock photograph of a real person');
+        $this->assertStringNotContainsString('hero-path', $html, 'the old animated paths are gone');
     }
 
     public function test_the_sign_in_pages_use_the_drawn_doctor_and_still_have_the_back_to_website_link(): void

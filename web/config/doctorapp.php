@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Doctor Around platform configuration
+| Engal Doctor platform configuration
 |--------------------------------------------------------------------------
 | Values under "defaults" are the factory settings for the admin-editable
 | platform settings (stored in the `settings` table). Everything else is
@@ -54,6 +54,15 @@ return [
         'email' => env('CONTACT_EMAIL'),
         'phone' => env('CONTACT_PHONE'),
         'address' => env('CONTACT_ADDRESS'),
+    ],
+
+    // Named in the Privacy Policy and Terms (shown only when set). Fill these before publishing the app.
+    'legal' => [
+        'company' => env('LEGAL_COMPANY_NAME'),              // the legal entity that operates the service
+        'grievance_name' => env('LEGAL_GRIEVANCE_OFFICER'),   // Grievance Officer (IT Rules / DPDP Act)
+        'grievance_email' => env('LEGAL_GRIEVANCE_EMAIL'),
+        'jurisdiction' => env('LEGAL_JURISDICTION', 'India'), // courts that hear disputes, e.g. Chennai, India
+        'updated' => '4 December 2026',
     ],
 
     // Patient quotes for the landing page. Empty on purpose: add only real quotes the patient agreed to publish

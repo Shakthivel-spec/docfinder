@@ -123,7 +123,7 @@ class SupportController extends Controller
             $out['messages'] = $r->messages()->get()->map(fn (SupportMessage $m) => [
                 'id' => $m->id,
                 'from' => $m->sender_type,   // requester (me) | staff | system
-                'sender' => $m->sender_type === SupportMessage::STAFF ? 'Doctor Around Support' : ($m->sender_type === SupportMessage::SYSTEM ? 'System' : 'You'),
+                'sender' => $m->sender_type === SupportMessage::STAFF ? 'Engal Doctor Support' : ($m->sender_type === SupportMessage::SYSTEM ? 'System' : 'You'),
                 'body' => (string) $m->body,
                 'created_at' => $m->created_at->utc()->toIso8601String(),
             ])->values();

@@ -85,10 +85,10 @@ class AppointmentNotification extends Notification implements ShouldQueue
         }
 
         if (in_array($this->kind, ['booked', 'rescheduled', 'time_changed'], true) && $this->opensRoom()) {
-            $mail->line("**How to join:** open the Doctor Around app, go to Appointments and tap *Join consultation*. The room opens {$e['join_minutes']} minutes before the start ({$e['opens_at']} {$e['tz']}) and closes at {$e['closes_at']} {$e['tz']}. Allow camera and microphone access when asked.");
+            $mail->line("**How to join:** open the Engal Doctor app, go to Appointments and tap *Join consultation*. The room opens {$e['join_minutes']} minutes before the start ({$e['opens_at']} {$e['tz']}) and closes at {$e['closes_at']} {$e['tz']}. Allow camera and microphone access when asked.");
         }
 
-        return $mail->action('Get the Doctor Around app', $this->url())
+        return $mail->action('Get the Engal Doctor app', $this->url())
             ->salutation('— '.config('app.name'));
     }
 

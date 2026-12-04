@@ -1,7 +1,7 @@
 name: doctor_core
 description: >-
   Platform-agnostic domain models, API client, repositories and session/routing rules for the
-  Doctor Around mobile app. Pure Dart: no Flutter dependency, so it can be analysed and tested with
+  Engal Doctor mobile app. Pure Dart: no Flutter dependency, so it can be analysed and tested with
   `dart test` and run against a live backend.
 version: 1.0.0
 publish_to: none

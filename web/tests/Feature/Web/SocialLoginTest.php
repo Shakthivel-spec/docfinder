@@ -302,7 +302,7 @@ class SocialLoginTest extends TestCase
         $sub = SocialIdentity::where('user_id', $patient->id)->value('provider_user_id');
         $this->post('/logout');
 
-        // Same Google account (same subject), new address on it: still the same Doctor Around account, not a new one.
+        // Same Google account (same subject), new address on it: still the same Engal Doctor account, not a new one.
         $before = User::count();
         $this->signInVia('google', 'patient', 'renamed@example.com', ['sub' => $sub])->assertRedirect('/patient');
         $this->assertAuthenticatedAs($patient);

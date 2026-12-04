@@ -39,7 +39,7 @@ class MfaService
 
     public function uri(User $user): ?string
     {
-        return $user->mfa_secret ? $this->totp->uri($user->mfa_secret, $user->email, config('app.name', 'Doctor Around')) : null;
+        return $user->mfa_secret ? $this->totp->uri($user->mfa_secret, $user->email, config('app.name', 'Engal Doctor')) : null;
     }
 
     /** @return list<string>|null the recovery codes (shown once), or null when the code was wrong */

@@ -12,7 +12,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Decides WHICH Doctor Around account a verified Google / Microsoft identity signs in to, for one portal (admin, doctor or patient).
+ * Decides WHICH Engal Doctor account a verified Google / Microsoft identity signs in to, for one portal (admin, doctor or patient).
  *
  *  - The identity (provider + the provider's own subject id) is linked to a user the first time; after that it matches even if
  *    the person changes their email at the provider. Otherwise the verified email finds the account: never a second account.
@@ -80,7 +80,7 @@ class SocialSignInService
         if ($portal !== Role::Patient) {
             throw new SocialSignInException('not_registered', $portal === Role::Doctor
                 ? 'No doctor account exists for that email address. Doctor accounts are created by your hospital administrator.'
-                : 'That account is not linked to a Doctor Around admin login. Ask your administrator to add your email address.');
+                : 'That account is not linked to a Engal Doctor admin login. Ask your administrator to add your email address.');
         }
 
         try {

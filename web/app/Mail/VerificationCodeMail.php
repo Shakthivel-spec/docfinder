@@ -6,7 +6,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
-/** "Your Doctor Around verification code". The code is the only secret in it. */
+/** "Your Engal Doctor verification code". The code is the only secret in it. */
 class VerificationCodeMail extends Mailable
 {
     public function __construct(

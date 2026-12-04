@@ -24,7 +24,7 @@
         ['Contact', $home.'#contact', false],
     ];
     $contact = config('doctorapp.contact');
-    $contactEmail = $contact['email'] ?: config('mail.from.address');
+    $contactEmail = $contact['email'];
 @endphp
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
 
@@ -97,13 +97,14 @@
                 <li><a class="hover:text-white" href="{{ $home }}#contact">Contact Us</a></li>
                 <li><a class="hover:text-white" href="{{ route('privacy') }}">Privacy Policy</a></li>
                 <li><a class="hover:text-white" href="{{ route('terms') }}">Terms &amp; Conditions</a></li>
+                <li><a class="hover:text-white" href="{{ route('delete-account') }}">Delete account</a></li>
                 <li><a class="hover:text-white" href="{{ route('admin.login') }}">Staff sign in</a></li>
             </ul>
         </nav>
         <div>
             <h2 class="text-sm font-semibold text-white">Contact Us</h2>
             <ul class="mt-4 space-y-3 text-sm">
-                <li class="flex items-start gap-3"><x-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /><a class="break-all hover:text-white" href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a></li>
+                @if ($contactEmail)<li class="flex items-start gap-3"><x-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /><a class="break-all hover:text-white" href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a></li>@endif
                 @if ($contact['phone'])<li class="flex items-start gap-3"><x-icon name="smartphone" class="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /><a class="hover:text-white" href="tel:{{ preg_replace('/[^+0-9]/', '', $contact['phone']) }}">{{ $contact['phone'] }}</a></li>@endif
                 @if ($contact['address'])<li class="flex items-start gap-3"><x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /><span>{{ $contact['address'] }}</span></li>@endif
             </ul>

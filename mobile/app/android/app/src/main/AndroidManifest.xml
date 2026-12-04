@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
@@ -10,19 +11,25 @@
     <!-- Notification permission (Android 13+) is only asked for if push is enabled in the build. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
+    <!-- The video SDK also ships a SCREEN-SHARING foreground service, which this app never uses (camera + microphone only).
+         Removing it and its permissions keeps the Google Play listing free of the foreground-service declaration. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" tools:node="remove"/>
+
     <!-- Phones without a camera can still install the app and join with audio only. -->
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
 
     <application
-        android:label="Doctor Around"
+        android:label="Engal Doctor"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="false"
         android:allowBackup="false"
         android:fullBackupContent="false">
+        <service android:name="io.agora.rtc2.extensions.MediaProjectionMgr$LocalScreenSharingService" tools:node="remove"/>
         <!-- The channel the server's pushes target (backend FcmClient::ANDROID_CHANNEL); created in push_service.dart. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"

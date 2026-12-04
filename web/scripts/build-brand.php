@@ -1,13 +1,13 @@
 <?php
 
 /**
- * Builds every logo / icon size from the two supplied brand images (JPG on a white background).
+ * Builds every logo / icon size from the supplied brand artwork: the full logo (a JPG on a white background, with the
+ * tagline) and the mark on its own (a PNG that is already transparent).
  *
- *   php scripts/build-brand.php <logo-1.jpg> <logo-2.jpg> [--analyze]
+ *   php scripts/build-brand.php <logo.jpg> <mark.png> [--analyze]
  *
- * Needs PHP's GD extension. Image 1 (cross + swoosh, with the tagline) is the brand; image 2 is kept as an alternate.
- * Outputs (overwritten every run):
- *   web/public/brand/*                     transparent logo, logo with tagline, mark, alternate logo
+ * Needs PHP's GD extension. Outputs (overwritten every run):
+ *   web/public/brand/*                     transparent logo, logo with tagline, mark, share image
  *   web/public/favicon.ico, favicon-*.png, apple-touch-icon.png, icon-192.png, icon-512.png
  *   mobile/app/android/app/src/main/res/*  launcher (legacy + adaptive foreground), splash logo
  *   mobile/app/ios/Runner/Assets.xcassets  every AppIcon size (opaque, as iOS requires)
@@ -20,7 +20,7 @@ if (! extension_loaded('gd')) {
     exit(1);
 }
 if ($argc < 3) {
-    fwrite(STDERR, "Usage: php scripts/build-brand.php <logo-1.jpg> <logo-2.jpg> [--analyze]\n");
+    fwrite(STDERR, "Usage: php scripts/build-brand.php <logo.jpg> <mark.png> [--analyze]\n");
     exit(1);
 }
 
@@ -212,14 +212,14 @@ function ico(array $images): string
     return $head.$dir.$data;
 }
 
-// ---------------------------------------------------------------- image 1: the brand
+// ---------------------------------------------------------------- the logo (JPG) and the mark (PNG)
 
-echo "Keying image 1...\n";
+echo "Keying the logo...\n";
 $a = keyImage($argv[1]);
 $W = imagesx($a);
 
-// The tagline sits under the wordmark; its left end starts next to the cross, so it is cut by position.
-$tagFrom = ['x' => 566, 'y' => 640];
+// The tagline sits under the wordmark, right of the cross (the cross ends near x=590, the wordmark's baseline near y=660).
+$tagFrom = ['x' => 600, 'y' => 672];
 
 $full = $a;                                                  // everything (icon + wordmark + tagline)
 $noTag = imagecreatetruecolor($W, imagesy($a));
@@ -228,22 +228,23 @@ imagesavealpha($noTag, true);
 imagecopy($noTag, $a, 0, 0, 0, 0, $W, imagesy($a));
 clearRect($noTag, $tagFrom['x'], $tagFrom['y'], $W, imagesy($a));
 
-$markOnly = imagecreatetruecolor($W, imagesy($a));
-imagealphablending($markOnly, false);
-imagesavealpha($markOnly, true);
-imagecopy($markOnly, $noTag, 0, 0, 0, 0, $W, imagesy($a));
-clearRect($markOnly, 645, 0, $W, imagesy($a));              // wordmark starts at about x=678
-
 $boxFull = bbox($full);
 $boxNoTag = bbox($noTag);
-$boxMark = bbox($markOnly);
 if ($analyze) {
-    echo 'full '.json_encode($boxFull).' noTagline '.json_encode($boxNoTag).' mark '.json_encode($boxMark)."\n";
+    echo 'full '.json_encode($boxFull).' noTagline '.json_encode($boxNoTag)."\n";
 }
 
 $logoFull = cropTo($full, $boxFull, 12);
 $logo = cropTo($noTag, $boxNoTag, 12);
-$mark = cropTo($markOnly, $boxMark, 6);
+
+// The mark artwork is already a clean transparent PNG: only trim it.
+$markSrc = imagecreatefrompng($argv[2]);
+imagealphablending($markSrc, false);
+imagesavealpha($markSrc, true);
+$mark = cropTo($markSrc, bbox($markSrc), 6);
+if ($analyze) {
+    echo 'mark '.imagesx($mark).'x'.imagesy($mark)."\n";
+}
 
 $pub = $root.'/web/public';
 echo "Web...\n";
@@ -303,16 +304,23 @@ foreach (glob($root.'/mobile/app/ios/Runner/Assets.xcassets/LaunchImage.imageset
 echo "Flutter in-app...\n";
 save(tile($mark, 512, 1.0), $root.'/mobile/app/assets/images/logo_mark.png');
 
-// ---------------------------------------------------------------- image 2: alternate
+// Optional: Google Play listing graphics (--play-dir=<folder>): 512x512 app icon and the 1024x500 feature graphic.
+foreach ($argv as $arg) {
+    if (str_starts_with($arg, '--play-dir=')) {
+        $play = substr($arg, strlen('--play-dir='));
+        echo "Google Play graphics...\n";
+        save(tile($mark, 512, 0.70, [255, 255, 255]), $play.'/app-icon-512.png');
+        $fg = blank(1024, 500, [244, 248, 255]);
+        $fgLogo = scaledToWidth($logoFull, 760);
+        imagealphablending($fg, true);
+        imagecopy($fg, $fgLogo, (int) ((1024 - imagesx($fgLogo)) / 2), (int) ((500 - imagesy($fgLogo)) / 2), 0, 0, imagesx($fgLogo), imagesy($fgLogo));
+        save($fg, $play.'/feature-graphic-1024x500.png');
+    }
+}
 
-echo "Keying image 2 (alternate)...\n";
-$b = keyImage($argv[2]);
-$b2 = imagecreatetruecolor(imagesx($b), imagesy($b));
-imagealphablending($b2, false);
-imagesavealpha($b2, true);
-imagecopy($b2, $b, 0, 0, 0, 0, imagesx($b), imagesy($b));
-clearRect($b2, 580, 0, imagesx($b), imagesy($b));
-save(scaledToWidth(cropTo($b, bbox($b), 12), 520), $pub.'/brand/alt-logo.png');
-save(tile(cropTo($b2, bbox($b2), 6), 256, 0.96), $pub.'/brand/alt-mark.png');
+// Files of an earlier artwork round that nothing uses any more.
+foreach (['alt-logo.png', 'alt-mark.png'] as $old) {
+    @unlink($pub.'/brand/'.$old);
+}
 
 echo "Done.\n";

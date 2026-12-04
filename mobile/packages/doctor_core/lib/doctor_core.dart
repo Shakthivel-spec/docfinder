@@ -1,4 +1,4 @@
-/// Doctor Around core: models, API client, repositories, session and route-guard rules.
+/// Engal Doctor core: models, API client, repositories, session and route-guard rules.
 library;
 
 export 'src/api/api_client.dart';

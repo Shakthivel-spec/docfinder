@@ -210,7 +210,7 @@ class ClientRound1117Test extends TestCase
         $a = $this->book($patient, $doctor, $this->slot(10, '10:00'));
 
         Sanctum::actingAs($patient);
-        $this->getJson('/api/v1/support/categories')->assertOk()->assertJsonCount(7, 'data');
+        $this->getJson('/api/v1/support/categories')->assertOk()->assertJsonCount(8, 'data');
         $r1 = $this->postJson('/api/v1/support/requests', ['category' => 'time_change', 'message' => 'Please move it to 11', 'appointment_id' => $a->id])
             ->assertCreated()->assertJsonPath('data.status.value', 'open')->assertJsonPath('data.appointment.reference', $a->reference)->json('data');
         // Tapping Support twice for the same issue adds to the same request.

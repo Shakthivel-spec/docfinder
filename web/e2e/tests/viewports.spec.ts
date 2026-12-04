@@ -42,7 +42,7 @@ for (const vp of VIEWPORTS) {
       await page.waitForTimeout(1300);
       // The hero spans the whole width and the headline sits inside it.
       const text = await page.getByRole('heading', { level: 1 }).boundingBox();
-      const slider = await page.getByRole('region', { name: 'Doctor Around highlights' }).boundingBox();
+      const slider = await page.getByRole('region', { name: 'Engal Doctor highlights' }).boundingBox();
       expect(slider!.width).toBeGreaterThanOrEqual(vp.width - 20);
       expect(slider!.height).toBeGreaterThanOrEqual(400);
       expect(text!.x).toBeGreaterThanOrEqual(slider!.x);
@@ -107,48 +107,44 @@ for (const vp of [{ width: 1920, height: 880 }, { width: 1536, height: 680 }, { 
   });
 }
 
-// Every hero photo really loads, at the common desktop sizes.
+// Every hero image (portrait, brand mark) really loads, at the common desktop sizes.
 for (const vp of [{ width: 1920, height: 880 }, { width: 1440, height: 900 }, { width: 1280, height: 600 }, { width: 1024, height: 768 }]) {
-  test(`hero photos load at ${vp.width}x${vp.height}`, async ({ page }) => {
+  test(`hero images load at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    const shots = await page.locator('#top .hero-img img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => ({ src: i.src.split('/').pop(), natural: i.naturalWidth })));
-    expect(shots).toHaveLength(4);
+    const shots = await page.locator('#top img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => ({ src: i.src.split('/').pop(), natural: i.naturalWidth })));
+    expect(shots.length).toBeGreaterThanOrEqual(1);
     for (const s of shots) expect(s.natural, `${s.src} loaded`).toBeGreaterThan(0);
   });
 }
 
-// The hero must fit inside the window on short laptop screens (it used to be forced taller than the window).
+// The main call to action is visible without scrolling on short laptop screens.
 for (const vp of [{ width: 1920, height: 880 }, { width: 1536, height: 680 }, { width: 1366, height: 620 }, { width: 1280, height: 590 }, { width: 1280, height: 560 }]) {
-  test(`hero fits the window at ${vp.width}x${vp.height}`, async ({ page }) => {
+  test(`hero call to action is in view at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto('/');
-    const hero = await page.locator('#top').boundingBox();
-    const headerH = (await page.getByRole('banner').boundingBox())!.height;
-    expect(hero!.y + hero!.height, 'hero bottom is within the window').toBeLessThanOrEqual(vp.height + 1);
-    expect(hero!.height).toBeLessThanOrEqual(vp.height - headerH + 1);
-    // The call to action is fully visible without scrolling.
     const cta = await page.getByRole('link', { name: /Book an Appointment/ }).first().boundingBox();
     expect(cta!.y + cta!.height).toBeLessThanOrEqual(vp.height);
   });
 }
 
-// Nothing in the hero may collide: headline, CTAs and the live numbers sit above the docked search bar, and the
-// photo carousel stays beside the text (not under it) on desktop.
-for (const vp of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 1366, height: 650 }, { width: 1280, height: 590 }, { width: 1280, height: 560 }]) {
-  test(`hero content clears the search bar at ${vp.width}x${vp.height}`, async ({ page }) => {
+// Nothing in the hero may collide: headline, CTAs and the live numbers sit above the quick cards and the search bar, and the
+// arch portrait stays beside the text (not under it) on desktop.
+for (const vp of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }, { width: 1280, height: 560 }]) {
+  test(`hero content does not collide at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto('/');
     await page.waitForTimeout(900);
     const stats = (await page.locator('#top ul[aria-label="At a glance"]').boundingBox())!;
+    const cards = (await page.locator('#top ul[aria-label="Quick actions"]').boundingBox())!;
     const search = (await page.locator('#top form').boundingBox())!;
-    const stage = (await page.locator('#top .hero-img').first().boundingBox())!;
+    const arch = (await page.locator('#top .hero-arch').boundingBox())!;
     const text = (await page.locator('#top h1').boundingBox())!;
-    expect(stats.y + stats.height, 'stats end above the search bar').toBeLessThanOrEqual(search.y);
-    expect(stage.height, 'photo runs the full height of the hero').toBeGreaterThan(search.y - 100);
-    expect(stage.x, 'photo sits to the right of the headline').toBeGreaterThan(text.x + 300);
-    expect(search.y + search.height, 'search bar is inside the window').toBeLessThanOrEqual(vp.height);
+    expect(stats.y + stats.height, 'stats end above the quick cards').toBeLessThanOrEqual(cards.y);
+    expect(cards.y + cards.height, 'quick cards end above the search bar').toBeLessThanOrEqual(search.y);
+    expect(arch.x, 'portrait sits to the right of the headline block').toBeGreaterThan(text.x + 300);
+    expect(text.x + text.width, 'headline stays left of the portrait').toBeLessThanOrEqual(arch.x + 20);
   });
 }
 

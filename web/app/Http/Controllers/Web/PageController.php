@@ -74,6 +74,11 @@ class PageController extends Controller
         return view('pages.privacy');
     }
 
+    public function deleteAccount(): View
+    {
+        return view('pages.delete-account');
+    }
+
     private function dayLabel(string $date, string $tz): string
     {
         $day = CarbonImmutable::parse($date, $tz);

@@ -69,6 +69,11 @@ class DoctorMenuScreen extends ConsumerWidget {
                 onTap: () => context.push('/doctor/support'),
               ),
               MenuItem(
+                icon: Icons.person_remove_alt_1_rounded,
+                label: 'Delete my account',
+                onTap: () => context.push('/doctor/support/new?category=account_deletion'),
+              ),
+              MenuItem(
                 icon: Icons.notifications_none_rounded,
                 label: 'Notifications',
                 badge: unread,

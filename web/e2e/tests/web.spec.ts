@@ -13,7 +13,7 @@ test.describe('Landing page', () => {
     }
     await expect(page.getByRole('banner').getByRole('link', { name: /Admin Login/ })).toBeVisible();
     await expect(page.getByText(/doctor login/i)).toHaveCount(0);
-    for (const heading of ['Find the Right Doctor for You', 'Popular Specialities', 'Featured Doctors', 'How It Works', 'Online Video Consultation', 'Why Choose Doctor Around?', 'Frequently Asked Questions']) {
+    for (const heading of ['Find the Right Doctor for You', 'Popular Specialities', 'Featured Doctors', 'How It Works', 'Online Video Consultation', 'Why Choose Engal Doctor?', 'Frequently Asked Questions']) {
       await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
     }
     await expect(page.getByText('What Our Patients Say')).toHaveCount(0); // hidden until real quotes are configured
@@ -33,37 +33,21 @@ test.describe('Landing page', () => {
     await expect(page.locator('#how')).toBeInViewport();
   });
 
-  test('hero carousel: dots, no arrow buttons, and automatic sliding', async ({ page }) => {
+  test('hero: headline, portrait, quick cards and search (one fixed composition, no carousel)', async ({ page }) => {
     await page.goto('/');
-    const carousel = page.getByRole('region', { name: 'Doctor Around highlights' });
-    // Each slide = one photo pane + one text pane (headline, description, CTAs). Only the active pair is visible.
-    const photos = carousel.locator('.hero-img');
-    const texts = carousel.locator('.hero-text');
-    await expect(photos).toHaveCount(4);
-    await expect(texts).toHaveCount(4);
-    const visibleIndex = () => photos.evaluateAll((els) => els.findIndex((e) => getComputedStyle(e).visibility === 'visible' && getComputedStyle(e).opacity === '1'));
-    const headline = () => texts.evaluateAll((els) => (els.find((e) => getComputedStyle(e).visibility === 'visible' && getComputedStyle(e).opacity === '1')?.querySelector('h1, h2') as HTMLElement | undefined)?.innerText ?? '');
-    await expect.poll(visibleIndex).toBe(0);
-    await expect.poll(headline).toContain('Consult Expert Doctors');
-
-    // No < > arrow buttons on the home page: the dots are the only manual control.
-    await expect(page.getByRole('button', { name: /Previous slide|Next slide/ })).toHaveCount(0);
-    await expect(carousel.getByRole('tab')).toHaveCount(4);
-    await carousel.getByRole('tab', { name: 'Slide 2' }).click();
-    await expect.poll(visibleIndex).toBe(1);
-    await expect.poll(headline).toContain('Find the Right Specialist');
-    await carousel.getByRole('tab', { name: 'Slide 4' }).click();
-    await expect.poll(visibleIndex).toBe(3);
-
-    // Every slide image really loaded (no broken URLs) and each slide has its own photo: four distinct files.
-    const sources = [...new Set(await carousel.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => i.src)))];
-    expect(sources).toHaveLength(4);
+    const hero = page.getByRole('region', { name: 'Engal Doctor highlights' });
+    await expect(hero.getByRole('heading', { level: 1 })).toContainText('Consult Expert Doctors');
+    await expect(hero.getByRole('link', { name: 'Book an Appointment' })).toBeVisible();
+    await expect(hero.getByRole('link', { name: 'Explore Doctors' })).toBeVisible();
+    await expect(hero.getByRole('list', { name: 'Quick actions' }).getByRole('link')).toHaveCount(4);
+    await expect(hero.getByRole('search')).toBeVisible();
+    // The brand mark really loads (no broken URLs).
+    const sources = [...new Set(await hero.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => i.src)))];
+    expect(sources.length).toBeGreaterThanOrEqual(1);
     for (const src of sources) expect((await page.request.get(src)).status(), src).toBe(200);
-
-    // Automatic sliding: moves on by itself while the pointer is away.
-    await page.mouse.move(5, 5);
-    const before = await visibleIndex();
-    await expect.poll(visibleIndex, { timeout: 12_000 }).not.toBe(before);
+    // No slide dots or arrows any more.
+    await expect(hero.getByRole('tab')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Previous slide|Next slide/ })).toHaveCount(0);
   });
 
   test('FAQ opens', async ({ page }) => {
@@ -72,12 +56,12 @@ test.describe('Landing page', () => {
     await expect(page.locator('#faq').getByText(/mobile app/).first()).toBeVisible();
   });
 
-  test('hero has the text on the left and the photo slider on the right (desktop)', async ({ page }) => {
+  test('hero has the text on the left and the arch portrait on the right (desktop)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.waitForTimeout(1200); // entrance animation
     const text = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
-    const photo = (await page.locator('#top .hero-img img').first().boundingBox())!;
+    const photo = (await page.locator('#top .hero-arch').first().boundingBox())!;
     expect(photo.x, 'photo is to the right of the headline').toBeGreaterThan(text.x + 300);
   });
 

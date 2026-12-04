@@ -1,5 +1,5 @@
 name: doctor_app
-description: Doctor Around mobile client (patients and doctors) for the Laravel backend.
+description: Engal Doctor mobile client (patients and doctors) for the Laravel backend.
 publish_to: none
 version: 1.0.0+1
 
@@ -70,5 +70,5 @@ flutter:
     - assets/images/hero_doctor_female.webp
     - assets/images/hero_doctor_male.webp
     - assets/images/hero_consultation.webp
-    # Doctor Around logo (built from the brand image by web/scripts/build-brand.php)
+    # Engal Doctor logo (built from the brand image by web/scripts/build-brand.php)
     - assets/images/logo_mark.png

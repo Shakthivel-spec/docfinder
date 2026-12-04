@@ -267,7 +267,7 @@ class ConsultationNotesApiTest extends TestCase
         $html = view('pdf.consultation-report', [
             'note' => $note->load(['doctor.doctorProfile.specialty', 'patient.customerProfile', 'appointment']),
             'date' => $note->consultationDateLocal(), 'doctorProfile' => $note->doctor->doctorProfile,
-            'patientProfile' => $note->patient->customerProfile, 'generatedAt' => now(), 'timezone' => 'Asia/Kolkata', 'appName' => 'Doctor Around',
+            'patientProfile' => $note->patient->customerProfile, 'generatedAt' => now(), 'timezone' => 'Asia/Kolkata', 'appName' => 'Engal Doctor',
         ])->render();
 
         foreach (['Fever and sore throat for 3 days', 'Fever 101F, cough', 'Acute viral pharyngitis', 'Throat congested, no exudate',

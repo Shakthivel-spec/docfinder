@@ -14,7 +14,7 @@ return new class extends Migration
      *    scheduled, tracked, retried, cancelled and rescheduled explicitly rather than only inferred from a timestamp.
      *  - appointments.*_checked_in_at: who has checked in for the consultation (Web and Mobile share these).
      *  - notification_logs.appointment_id: delivery results can be listed per appointment.
-     *  - social_identities: a Google / Microsoft account linked to a Doctor Around user (stops duplicate accounts and
+     *  - social_identities: a Google / Microsoft account linked to a Engal Doctor user (stops duplicate accounts and
      *    survives an email change at the provider).
      */
     public function up(): void

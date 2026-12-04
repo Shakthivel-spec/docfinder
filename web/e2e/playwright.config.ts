@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Browser tests for the Doctor Around web portals.
+ * Browser tests for the Engal Doctor web portals.
  *
  * Target: a dedicated test environment (database doctorapp_e2e, seeded with a known password) served on
  * E2E_BASE_URL. Never point this at production. See e2e/README.md.

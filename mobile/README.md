@@ -1,4 +1,4 @@
-# Doctor Around mobile (Flutter)
+# Engal Doctor mobile (Flutter)
 
 One Flutter app for **admins, patients and doctors**. The first screen is "Choose Your Login" (Admin / Patient /
 Doctor). The picked role is sent with the sign-in as a hint only: the server refuses a mismatch with the usual
@@ -33,7 +33,7 @@ mobile/
 ## Toolchain (what the build was verified with)
 
 Flutter 3.47.8 (Dart 3.13.7), JDK 17, Android SDK platform 36 / build-tools 36.0.0, Gradle 9.3.1, AGP 9.1.0,
-Kotlin 2.4.0. Application id `com.doctorapp.mobile`, app name **Doctor Around**.
+Kotlin 2.4.0. Application id `com.doctorapp.mobile`, app name **Engal Doctor**.
 
 ```
 cd mobile/app

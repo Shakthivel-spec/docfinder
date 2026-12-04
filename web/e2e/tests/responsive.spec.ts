@@ -3,7 +3,7 @@ import { test, expect, adminLogin, noHorizontalOverflow, expectNoConsoleErrors }
 // Runs in the "mobile" project (Pixel 5 emulation: 393x851, touch).
 
 test.describe('Phone layouts', () => {
-  test('landing page fits the phone, the menu works and the carousel swipes', async ({ page, consoleErrors }) => {
+  test('landing page fits the phone, and the menu works', async ({ page, consoleErrors }) => {
     await page.goto('/');
     await noHorizontalOverflow(page);
     const size = await page.getByRole('heading', { level: 1 }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));

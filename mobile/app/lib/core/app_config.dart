@@ -29,7 +29,7 @@ abstract final class AppConfig {
   /// Build with --dart-define=PUSH_ENABLED=false to switch it off.
   static const pushEnabled = bool.fromEnvironment('PUSH_ENABLED', defaultValue: true);
 
-  static const appName = 'Doctor Around';
+  static const appName = 'Engal Doctor';
 
   @visibleForTesting
   static String resolveBaseUrl(String defined, {required bool release}) {
