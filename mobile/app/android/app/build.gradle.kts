@@ -37,7 +37,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.doctorapp.mobile"
+        applicationId = "com.engaldoctor.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

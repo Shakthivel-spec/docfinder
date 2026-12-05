@@ -33,7 +33,7 @@ mobile/
 ## Toolchain (what the build was verified with)
 
 Flutter 3.47.8 (Dart 3.13.7), JDK 17, Android SDK platform 36 / build-tools 36.0.0, Gradle 9.3.1, AGP 9.1.0,
-Kotlin 2.4.0. Application id `com.doctorapp.mobile`, app name **Engal Doctor**.
+Kotlin 2.4.0. Application id `com.engaldoctor.app` (Kotlin namespace stays `com.doctorapp.mobile`), app name **Engal Doctor**.
 
 ```
 cd mobile/app
@@ -183,7 +183,7 @@ and profile open full-screen from there. Doctors and admins never self-register.
 
 ## Push notifications (optional)
 
-Off by default. To enable: create a Firebase project, add the Android app (package `com.doctorapp.mobile`), place
+Off by default. To enable: create a Firebase project, add the Android app (package `com.engaldoctor.app`), place
 `google-services.json` in `android/app/` and apply the `com.google.gms.google-services` Gradle plugin, set the backend
 `FCM_*` variables, and build with `--dart-define=PUSH_ENABLED=true`. Signing out also removes this device's token
 from the server. Push text is generic (no names or health details).

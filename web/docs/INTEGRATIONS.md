@@ -108,7 +108,7 @@ Set `PHONEPE_ENV=sandbox` for testing, `production` for real money.
 
 | Check | Result |
 |---|---|
-| Firebase project / Android app registration | **Present**: project `doctorapp-c5b7a`, app `com.doctorapp.mobile`; `google-services.json` is in `mobile/app/android/app/` (git-ignored) |
+| Firebase project / Android app registration | **Present**: project `doctorapp-c5b7a`, app `com.doctorapp.mobile` (and `com.engaldoctor.app` for the Play build: register it in Firebase and replace the file); `google-services.json` is in `mobile/app/android/app/` (git-ignored) |
 | Service account (server) | **Present and accepted by Google**; file in `web/storage/app/private/firebase/` (git-ignored), `FCM_ENABLED=true`, `FCM_PROJECT_ID`, `FCM_CREDENTIALS` set in the local `.env`. **Production server: copy the file outside the web root and set the same three variables.** |
 | Flutter dependencies | `firebase_core ^3.8.1`, `firebase_messaging ^15.1.6`, `flutter_local_notifications ^18.0.1` |
 | Notification permission, channel, foreground display, tap-to-open, token refresh | Built (`push_service.dart`), channel `doctorapp_default` created at start |
